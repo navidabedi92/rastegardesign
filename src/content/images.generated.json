@@ -1,4 +1,76 @@
 {
+  "/images/about-photo-01-desktop.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-01-mobile.webp": {
+    "width": 320,
+    "height": 226
+  },
+  "/images/about-photo-01-tablet.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-02-desktop.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-02-mobile.webp": {
+    "width": 320,
+    "height": 226
+  },
+  "/images/about-photo-02-tablet.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-03-desktop.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-03-mobile.webp": {
+    "width": 320,
+    "height": 226
+  },
+  "/images/about-photo-03-tablet.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-04-desktop.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-04-mobile.webp": {
+    "width": 320,
+    "height": 226
+  },
+  "/images/about-photo-04-tablet.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-05-desktop.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-05-mobile.webp": {
+    "width": 320,
+    "height": 226
+  },
+  "/images/about-photo-05-tablet.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-06-desktop.webp": {
+    "width": 474,
+    "height": 336
+  },
+  "/images/about-photo-06-mobile.webp": {
+    "width": 320,
+    "height": 226
+  },
+  "/images/about-photo-06-tablet.webp": {
+    "width": 474,
+    "height": 336
+  },
   "/images/avatar-desktop.webp": {
     "width": 148,
     "height": 148
@@ -142,5 +214,21 @@
   "/images/moneyx-card-tablet.webp": {
     "width": 600,
     "height": 832
+  },
+  "/images/profile-photo-desktop.webp": {
+    "width": 768,
+    "height": 1054
+  },
+  "/images/profile-photo-mobile.webp": {
+    "width": 350,
+    "height": 464
+  },
+  "/images/profile-photo-tablet.webp": {
+    "width": 536,
+    "height": 672
+  },
+  "/images/testimonial-avatar.webp": {
+    "width": 100,
+    "height": 100
   }
 }

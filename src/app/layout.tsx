@@ -41,9 +41,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" dir="ltr" className={`${inter.variable} ${interTight.variable}`}>
       <body>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        {/* .site carries the breakpoint values (see tokens.css) */}
+        <div className="site">
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

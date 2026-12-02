@@ -50,6 +50,19 @@ export const images = [
   // Avatar Container → 74×74 circle (already cut out, transparent corners)
   ...responsive("avatar", { desktop: 74, tablet: 74, mobile: 74 }),
 
+  // ── Home · About Section (About Intro) ────────────────────
+  // Profile photo: 384×527 (desktop) / 268×336 (tablet) / 175×232 (mobile)
+  ...responsive("profile-photo", { desktop: 384, tablet: 268, mobile: 175 }),
+  // Visual Marquee photos: 237×168 (desktop, tablet) / 160×113 (mobile)
+  ...["01", "02", "03", "04", "05", "06"].flatMap((n) =>
+    responsive(`about-photo-${n}`, { desktop: 237, tablet: 237, mobile: 160 }),
+  ),
+
+  // ── Home · About Section (Testimonial) ───────────────────
+  // Author photo: 50×50 circle at every size. Only the -desktop file exists in Assets,
+  // and the same image is used for all sizes, so one 100px file.
+  { src: "images/testimonial-avatar-desktop.png", out: "images/testimonial-avatar.webp", width: 100 },
+
   // ── Footer · Animated Background (both pages) ─────────────
   // Column width in Figma: 443 (desktop) / 256.57 (tablet) / 116.38 (mobile)
   ...["01", "02", "03", "04", "05", "06", "07"].flatMap((n) =>

@@ -19,8 +19,8 @@ const known = imageSizes as Record<string, { width: number; height: number }>;
 
 /** Breakpoints from BRIEF §3 — each screen size loads only its own file. */
 const SOURCES = [
-  { size: "desktop", media: "(min-width: 1280px)" },
-  { size: "tablet", media: "(min-width: 768px)" },
+  { size: "desktop", media: "(min-width: 1440px)" },
+  { size: "tablet", media: "(min-width: 834px)" },
 ] as const;
 
 function file(base: string, size: string) {

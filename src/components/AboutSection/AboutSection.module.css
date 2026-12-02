@@ -1,0 +1,320 @@
+/*
+ * Figma: About Section (Home) — About Intro and Work Experience.
+ * Mobile first, then tablet (≥834) and desktop (≥1440).
+ */
+
+/* About Section: padding section/padding-top-lg + page/margin, clips its content */
+.section {
+  padding-top: var(--section-padding-top-lg);
+  overflow: clip;
+}
+
+/* About Container: max 342 / 754 / 1200, gap home/about-block-gap, clips content */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-about-block-gap);
+  overflow: clip;
+}
+
+/* ── About Intro ──────────────────────────────────────────── */
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+.copyText {
+  font: var(--type-body-xlarge-medium-lh140);
+  color: var(--color-neutral-0);
+}
+
+/* Profile Visual: Fill; the photo sits on the right, the photo row behind it */
+.visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Visual Marquee: Fixed size, clips its photos, bottom-left of the visual */
+.marquee {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 314px;
+  height: 113px;
+  overflow: hidden;
+}
+
+/*
+ * Static for now: the row is placed where Figma shows it (first photo's x in the
+ * frame: −746 / −204 / −20), photos 140px apart.
+ */
+.marqueeTrack {
+  display: flex;
+  gap: 140px;
+  transform: translateX(-746px);
+}
+
+.marqueeItem {
+  flex: 0 0 auto;
+  width: 160px;
+  height: 113px;
+  border-radius: 11.13px;
+  overflow: hidden;
+}
+
+.marqueeItem > picture,
+.marqueeImage {
+  width: 100%;
+  height: 100%;
+}
+
+.marqueeImage {
+  object-fit: cover;
+}
+
+/*
+ * profile-photo: Fixed size, radius, Figma noise effect (Monotone, black 15%, size 0.5).
+ * Figma's noise barely darkens the photo, so the tile is lighter here (opacity 0.08)
+ * to give a similar fine grain at the same overall brightness.
+ */
+.profile {
+  position: relative;
+  flex: 0 0 auto;
+  width: 175px;
+  height: 232px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.profile > picture,
+.profileImage {
+  width: 100%;
+  height: 100%;
+}
+
+.profileImage {
+  object-fit: cover;
+}
+
+.profile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/noise.png");
+  background-size: 64px 64px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* ── Work Experience ──────────────────────────────────────── */
+.experience {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-experience-heading-gap);
+}
+
+/* Experience Label: ".work experience" + a divider that fills the rest */
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.label {
+  flex: 0 0 auto;
+  font: var(--type-body-xsmall-semibold);
+  color: var(--color-neutral-500);
+}
+
+.divider {
+  flex: 1 1 0;
+  height: 1px;
+  background-color: var(--color-neutral-700);
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-experience-list-gap);
+}
+
+/* ── My Stacks and Testimonial ────────────────────────────── */
+
+/* My Stacks / Testimonial: label, then content; gap home/about-heading-gap */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-about-heading-gap);
+}
+
+/* My Stacks Label / Testimonial Label: gap home/about-label-gap */
+.blockLabel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-about-label-gap);
+}
+
+/* Titles and descriptions: Fill, with Figma's min widths */
+.blockTitle {
+  min-width: 280px;
+  font: var(--type-heading-h10-bold);
+  color: var(--color-neutral-0);
+}
+
+.blockDescription {
+  min-width: 280px;
+  font: var(--type-body-large-medium);
+  color: var(--color-neutral-300);
+}
+
+/* Testimonial Label: frame min 280; title min 290, description min 295 */
+.testimonialLabel {
+  min-width: 280px;
+}
+
+.testimonialLabel .blockTitle {
+  min-width: 290px;
+}
+
+.testimonialLabel .blockDescription {
+  min-width: 295px;
+}
+
+/* My Stacks Content: wrap, gap 8 / 8; two Stack Items columns (Fill, min 300).
+   Below 608px wide they wrap into one column, as on mobile. */
+.stacks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.stackColumn {
+  flex: 1 1 0;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* ── Tablet ───────────────────────────────────────────────── */
+@container page (min-width: 834px) {
+  .intro {
+    gap: var(--space-20);
+  }
+
+  /* About Copy: Fixed 656 */
+  .copy {
+    width: 656px;
+  }
+
+  .copyText {
+    font: var(--type-body-2xlarge-medium);
+  }
+
+  .marquee {
+    width: 674px;
+    height: 168px;
+  }
+
+  .marqueeTrack {
+    transform: translateX(-204px);
+  }
+
+  .marqueeItem {
+    width: 237px;
+    height: 168px;
+    border-radius: 12px;
+  }
+
+  .profile {
+    width: 268px;
+    height: 336px;
+    border-radius: 16px;
+  }
+
+  .label {
+    font: var(--type-body-small-semibold);
+  }
+
+  .blockTitle {
+    font: var(--type-heading-h7-bold-lh120);
+  }
+
+  /* Tablet: no wrap, no min widths on the columns and texts */
+  .stacks {
+    flex-wrap: nowrap;
+  }
+
+  .stackColumn,
+  .blockTitle,
+  .blockDescription,
+  .testimonialLabel .blockTitle,
+  .testimonialLabel .blockDescription {
+    min-width: 0;
+  }
+}
+
+/* ── Desktop ──────────────────────────────────────────────── */
+@container page (min-width: 1440px) {
+  /* Row, gap 136: About Copy (Fixed 680, padding 20 / 0) · profile photo (384×527).
+     The photo row is placed in About Intro itself, at its bottom left. */
+  .intro {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-136);
+  }
+
+  .copy {
+    flex: 0 0 auto;
+    width: 680px;
+    padding-block: var(--space-20);
+  }
+
+  .visual {
+    display: contents;
+  }
+
+  .marquee {
+    width: 858px;
+  }
+
+  .marqueeTrack {
+    transform: translateX(-20px);
+  }
+
+  .profile {
+    width: 384px;
+    height: 527px;
+    border-radius: 20px;
+  }
+
+  .label {
+    font: var(--type-body-medium-bold);
+  }
+
+  /* Desktop: wrap and min widths again, as in Figma */
+  .stacks {
+    flex-wrap: wrap;
+  }
+
+  .stackColumn {
+    min-width: 300px;
+  }
+
+  .blockTitle,
+  .blockDescription {
+    min-width: 280px;
+  }
+
+  .testimonialLabel .blockTitle {
+    min-width: 290px;
+  }
+
+  .testimonialLabel .blockDescription {
+    min-width: 295px;
+  }
+}

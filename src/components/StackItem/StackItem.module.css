@@ -1,0 +1,66 @@
+/*
+ * Figma: Stack Item — same at every size. Strokes are included in the layout in
+ * Figma (85px tall = 1 + 20 + 43 + 20 + 1), so they are real borders here.
+ */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-20) var(--space-16);
+  background-color: var(--color-neutral-900);
+  border: 1px solid var(--color-neutral-800);
+  border-radius: 12px;
+  color: var(--color-neutral-0);
+}
+
+/* Logo Container (State=Hovered in both item states): 42×42 */
+.logo {
+  flex: 0 0 auto;
+  display: flex;
+  padding: var(--space-8);
+  background-color: var(--color-neutral-700);
+  border: 1px solid var(--color-neutral-600);
+  border-radius: 6px;
+}
+
+.logo img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Stack Content: Fill */
+.content {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stack Name: Inter Tight Medium 20 / 120% (no text style in Figma) */
+.name {
+  font: 500 20px/1.2 var(--font-family-inter-tight);
+  color: var(--color-neutral-0);
+}
+
+.description {
+  font: var(--type-body-medium-tight-medium-lh120);
+  color: var(--color-neutral-400);
+}
+
+/* Icon/Arrow-Right: 24×24, Neutral/400 */
+.arrow {
+  flex: 0 0 auto;
+  color: var(--color-neutral-400);
+}
+
+/* State=Hovered: Neutral/850 fill, arrow turns up-right in Neutral/300 */
+@media (hover: hover) {
+  .item:hover {
+    background-color: var(--color-neutral-850);
+  }
+
+  .item:hover .arrow {
+    color: var(--color-neutral-300);
+    transform: rotate(-45deg);
+  }
+}

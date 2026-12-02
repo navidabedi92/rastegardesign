@@ -1,0 +1,91 @@
+/*
+ * Figma: Testimoial Card — Type=Small (mobile, default here), Type=Medium (≥834),
+ * Type=Large (≥1440).
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-56);
+  padding: var(--space-24);
+  background-color: var(--color-neutral-900);
+  border-radius: 20px;
+}
+
+.quoteContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.quoteIcon {
+  width: 40px;
+  height: 40px;
+}
+
+.quote {
+  font: var(--type-body-large-medium);
+  color: var(--color-neutral-0);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* Avatar: 50×50 circle (Figma fill #D9D9D9 under the photo) */
+.avatar {
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+  object-fit: cover;
+}
+
+.authorInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.authorName,
+.authorRole {
+  font: var(--type-body-medium-tight-medium);
+}
+
+.authorName {
+  color: var(--color-neutral-0);
+}
+
+.authorRole {
+  color: var(--color-neutral-300);
+}
+
+/* ── Type=Medium (tablet) ─────────────────────────────────── */
+@container page (min-width: 834px) {
+  .card {
+    padding: var(--space-48);
+  }
+
+  .quote {
+    font: var(--type-body-2xlarge-medium);
+  }
+
+  /* Testimonial Copy: Fixed 638 on tablet */
+  .quote {
+    width: 638px;
+  }
+
+  .authorName,
+  .authorRole {
+    font: var(--type-body-large-medium);
+  }
+}
+
+/* ── Type=Large (desktop) ─────────────────────────────────── */
+@container page (min-width: 1440px) {
+  /* Testimonial Copy: Fill */
+  .quote {
+    width: auto;
+  }
+}

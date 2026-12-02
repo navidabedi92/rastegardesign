@@ -56,7 +56,7 @@
   }
 }
 
-/* ── Mobile (< 768px): Navbar-mobile ──────────────────────── */
+/* ── Mobile (< 834px): Navbar-mobile ──────────────────────── */
 
 .container {
   height: 80px;
@@ -114,8 +114,8 @@
   white-space: nowrap;
 }
 
-/* ── Tablet (768–1279px) ──────────────────────────────────── */
-@media (min-width: 768px) {
+/* ── Tablet (834–1439px) ──────────────────────────────────── */
+@container page (min-width: 834px) {
   .container {
     height: auto;
     min-width: 600px;
@@ -149,14 +149,14 @@
   .navInlineLink {
     display: block;
     padding: var(--space-8) var(--space-12);
-    font: var(--type-body-small-tight-medium);
+    font: var(--type-body-medium-tight-medium);
     color: var(--color-neutral-500);
     white-space: nowrap;
   }
 }
 
-/* ── Desktop (≥ 1280px) ───────────────────────────────────── */
-@media (min-width: 1280px) {
+/* ── Desktop (≥ 1440px) ───────────────────────────────────── */
+@container page (min-width: 1440px) {
   .navbar,
   .isOpen {
     height: auto;

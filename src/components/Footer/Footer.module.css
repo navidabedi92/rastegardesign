@@ -1,4 +1,4 @@
-/* Figma: Footer Section — mobile first, then tablet (≥768) and desktop (≥1280). */
+/* Figma: Footer Section — mobile first, then tablet (≥834) and desktop (≥1440). */
 
 .footer {
   position: relative;
@@ -142,7 +142,7 @@
 }
 
 /* ── Tablet ───────────────────────────────────────────────── */
-@media (min-width: 768px) {
+@container page (min-width: 834px) {
   .heading {
     font: var(--type-heading-h4-tight-bold);
   }
@@ -198,7 +198,7 @@
 }
 
 /* ── Desktop ──────────────────────────────────────────────── */
-@media (min-width: 1280px) {
+@container page (min-width: 1440px) {
   .heading {
     font: var(--type-heading-h3-bold);
   }

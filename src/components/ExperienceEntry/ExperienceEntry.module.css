@@ -1,0 +1,97 @@
+/*
+ * Figma: Experience Entry — Type=Small (mobile, default here), Type=Medium (≥834),
+ * Type=Large (≥1440).
+ */
+
+/* ── Type=Small (mobile) ──────────────────────────────────── */
+.entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+/* Period: Hug. Figma fill is a linear gradient (not a colour style): #666 at the
+   left edge → white at 87.7% of the text box, across the box's width. */
+.period {
+  font: var(--type-body-medium-tight-medium);
+}
+
+.periodText {
+  display: inline-block;
+  background-image: linear-gradient(90deg, #666666 0%, var(--color-neutral-0) 87.7%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.company {
+  font: var(--type-body-2xlarge-semibold);
+  color: var(--color-neutral-0);
+}
+
+.position {
+  font: var(--type-body-medium-tight-medium);
+  color: var(--color-neutral-500);
+}
+
+/* Description: Fill */
+.description {
+  align-self: stretch;
+  font: var(--type-body-large-medium);
+  color: var(--color-neutral-0);
+}
+
+/* ── Type=Medium (tablet) ─────────────────────────────────── */
+@container page (min-width: 834px) {
+  .company {
+    font: var(--type-heading-h8-tight-semibold);
+  }
+
+  .description {
+    font: var(--type-body-xlarge-medium);
+  }
+}
+
+/* ── Type=Large (desktop) ─────────────────────────────────── */
+@container page (min-width: 1440px) {
+  /* Row, gap 24: Period Fixed 383 · Role Fixed 385 (min 123) · Description Fill */
+  .entry {
+    flex-direction: row;
+    gap: var(--space-24);
+  }
+
+  /* The gradient spans the whole 383px box, so the short text stays mostly grey */
+  .period {
+    flex: 0 0 383px;
+    font: var(--type-heading-h8-tight);
+  }
+
+  .periodText {
+    display: block;
+  }
+
+  .role {
+    flex: 0 0 385px;
+    min-width: 123px;
+  }
+
+  .company {
+    align-self: stretch;
+  }
+
+  .position {
+    align-self: stretch;
+  }
+
+  .description {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

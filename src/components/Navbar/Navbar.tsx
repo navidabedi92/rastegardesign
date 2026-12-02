@@ -18,7 +18,10 @@ function scrollToSection(id: string) {
   history.pushState(null, "", `#${id}`);
 }
 
-/** Figma: Navbar (≥768px) and Navbar-mobile (<768px), fixed to the top. */
+/** Tablet layout starts here (page width, see tokens.css). */
+const TABLET_MIN_WIDTH = 834;
+
+/** Figma: Navbar (≥834px) and Navbar-mobile (<834px), fixed to the top. */
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -56,13 +59,13 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
-    const tabletUp = window.matchMedia("(min-width: 768px)");
-    const onResize = () => tabletUp.matches && closeMenu();
+    // Same breakpoint as the CSS: the page width (no scrollbar), not the window width.
+    const onResize = () => document.body.clientWidth >= TABLET_MIN_WIDTH && closeMenu();
     window.addEventListener("keydown", onKey);
-    tabletUp.addEventListener("change", onResize);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("keydown", onKey);
-      tabletUp.removeEventListener("change", onResize);
+      window.removeEventListener("resize", onResize);
     };
   }, [open, closeMenu]);
 

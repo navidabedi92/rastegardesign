@@ -5,10 +5,13 @@
  *   Spacing    → variable collection "Spacing"
  *   Layout     → variable collection "Layout" (modes Desktop / Tablet / Mobile)
  *
- * Breakpoints (BRIEF §3), mobile-first:
- *   < 768px      Mobile mode   (:root)
- *   768–1279px   Tablet mode   (@media (min-width: 768px))
- *   ≥ 1280px     Desktop mode  (@media (min-width: 1280px))
+ * Breakpoints (BRIEF §3), mobile-first, measured on the page width (container
+ * "page" = <body>), not the window, so a desktop scrollbar never eats into a layout:
+ *   < 834px      Mobile mode   (:root)                               Figma frame 390
+ *   834–1439px   Tablet mode   (@container page (min-width: 834px))  Figma frame 834
+ *   ≥ 1440px     Desktop mode  (@container page (min-width: 1440px)) Figma frame 1440
+ * The responsive values are set on .site (the wrapper inside <body>), because
+ * a container query can only style elements inside the container.
  *
  * Components must use these properties only — no raw values.
  */
@@ -45,6 +48,7 @@
   --type-heading-h4-tight-bold: 700 68px/1.2 var(--font-family-inter-tight);
   --type-heading-h5-tight-bold: 700 60px/1.2 var(--font-family-inter-tight);
   --type-heading-h6-tight-bold: 700 48px/1.2 var(--font-family-inter-tight);
+  --type-heading-h10-bold: 700 52px/1.2 var(--font-family-inter-tight);
   --type-heading-h6-tight: 500 48px/1.2 var(--font-family-inter-tight);
   --type-heading-h7-bold: 700 36px/1.4 var(--font-family-inter);
   --type-heading-h7-bold-lh120: 700 36px/1.2 var(--font-family-inter);
@@ -67,6 +71,7 @@
   --type-body-medium-tight-medium-lh120: 500 16px/1.2 var(--font-family-inter-tight);
   --type-body-medium-medium: 500 16px/1.6 var(--font-family-inter);
   --type-body-medium-bold: 700 16px/1.4 var(--font-family-inter);
+  --type-body-medium-semibold: 600 16px/1.4 var(--font-family-inter);
   --type-body-small-semibold: 600 14px/1.4 var(--font-family-inter);
   --type-body-small-medium: 500 14px/1.4 var(--font-family-inter);
   --type-body-small-tight-medium: 500 14px/1.4 var(--font-family-inter-tight);
@@ -138,8 +143,8 @@
 }
 
 /* ── Tablet mode ─────────────────────────────────────────── */
-@media (min-width: 768px) {
-  :root {
+@container page (min-width: 834px) {
+  .site {
     --page-margin: var(--space-40);
     --page-margin-wide: var(--space-16);
     --section-padding-top: var(--space-120);
@@ -173,8 +178,8 @@
 }
 
 /* ── Desktop mode ────────────────────────────────────────── */
-@media (min-width: 1280px) {
-  :root {
+@container page (min-width: 1440px) {
+  .site {
     --page-margin: var(--space-120);
     --page-margin-wide: var(--space-120);
     --section-padding-top: var(--space-120);
@@ -203,6 +208,6 @@
     --container-max: 1200px;
     --container-max-wide: 1600px;
     --navbar-container-max: 1400px;
-    --navbar-height: 77px;
+    --navbar-height: 79px;
   }
 }

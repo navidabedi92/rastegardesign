@@ -1,4 +1,4 @@
-/* Figma: Work Section — mobile first, then tablet (≥768) and desktop (≥1280). */
+/* Figma: Work Section — mobile first, then tablet (≥834) and desktop (≥1440). */
 
 .section {
   display: flex;
@@ -11,13 +11,13 @@
 
 /*
  * "Recent Works": behind the first card. Figma uses a negative gap between the
- * title and the cards (−4 / −28 / −40), so the card overlaps the title.
+ * title and the cards (−16 / −28 / −40), so the card overlaps the title.
  */
 .title {
   position: relative;
   z-index: 0;
-  margin-bottom: -4px;
-  font: var(--type-heading-h6-tight-bold);
+  margin-bottom: -16px;
+  font: var(--type-heading-h10-bold);
   color: var(--color-neutral-600);
   text-align: center;
 }
@@ -31,14 +31,14 @@
   gap: var(--home-work-projects-gap);
 }
 
-@media (min-width: 768px) {
+@container page (min-width: 834px) {
   .title {
     margin-bottom: -28px;
     font: var(--type-heading-h2-tight-bold);
   }
 }
 
-@media (min-width: 1280px) {
+@container page (min-width: 1440px) {
   .title {
     width: 100%;
     margin-bottom: -40px;

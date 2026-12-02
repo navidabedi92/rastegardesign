@@ -1,6 +1,6 @@
 /*
- * Figma: Project Card — Type=Small (mobile, default here), Type=Medium (≥768),
- * Type=Large (≥1280).
+ * Figma: Project Card — Type=Small (mobile, default here), Type=Medium (≥834),
+ * Type=Large (≥1440).
  */
 
 .card {
@@ -8,8 +8,9 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: 32px;
-  /* Figma: drop shadow 0 −40, blur 40, spread 10, black 80% (tablet: 0 −30 / 30 / 5) */
-  box-shadow: 0 -40px 40px 10px rgb(0 0 0 / 0.8);
+  /* Figma: drop shadow, black 80% — mobile 0 −5 / blur 40 / spread 10,
+     tablet 0 −30 / 30 / 5, desktop 0 −40 / 40 / 10 */
+  box-shadow: 0 -5px 40px 10px rgb(0 0 0 / 0.8);
 }
 
 /* Card fill (image, Fill) */
@@ -140,7 +141,10 @@
   color: var(--color-neutral-0);
 }
 
-/* Mockup: Fixed 318×400 in Figma; shrinks with the same shape on narrower phones */
+/*
+ * Mockup: Fixed 318×400 in Figma. Only below 390px (outside the Figma range) is the
+ * card too narrow for it; there it shrinks with the same shape instead of overflowing.
+ */
 .mockup {
   position: relative;
   flex-shrink: 0;
@@ -206,21 +210,17 @@
 }
 
 /* ── Type=Medium (tablet) ─────────────────────────────────── */
-@media (min-width: 768px) {
+@container page (min-width: 834px) {
   .card {
     box-shadow: 0 -30px 30px 5px rgb(0 0 0 / 0.8);
   }
 
-  /*
-   * Content: 200 + 36 + 300 + 36 + 122 (right column) = 694px between 54px paddings.
-   * On cards narrower than 802px the side padding shrinks (min 24px), so the right
-   * column keeps room for its text.
-   */
+  /* Figma: Content, horizontal, gap 36, padding 112 / 54; Project Info Fill height */
   .content {
     flex-direction: row;
     align-items: stretch;
     gap: var(--space-36);
-    padding: var(--space-112) clamp(var(--space-24), calc((100% - 694px) / 2), 54px);
+    padding: var(--space-112) 54px;
   }
 
   /* Space between, auto spacing (no minimum gap), as in Figma */
@@ -279,15 +279,14 @@
 }
 
 /* ── Type=Large (desktop) ─────────────────────────────────── */
-@media (min-width: 1280px) {
+@container page (min-width: 1440px) {
   .card {
     box-shadow: 0 -40px 40px 10px rgb(0 0 0 / 0.8);
   }
 
   /*
-   * Content: max 1200, centered in the card (cards grow to 1600).
-   * Columns 242 + 48 + 448 + 48 + 242 between 86px paddings. On cards narrower
-   * than 1200px the side columns shrink (min 200) and the padding shrinks (min 48).
+   * Figma: Content Fill, max 1200, centered in the card (cards grow to 1600).
+   * Columns Fixed 242 + 448 + 242, gap 48, padding 120 / 86.
    */
   .content {
     align-items: center;
@@ -295,13 +294,12 @@
     width: 100%;
     max-width: 1200px;
     margin-inline: auto;
-    padding: var(--space-120) clamp(var(--space-48), calc((100% - 1028px) / 2), 86px);
+    padding: var(--space-120) 86px;
   }
 
   .info {
-    flex: 0 1 242px;
-    width: auto;
-    min-width: 200px;
+    flex: 0 0 242px;
+    width: 242px;
     height: 564px;
   }
 
@@ -310,8 +308,19 @@
     max-width: 200px;
   }
 
+  /* Labels (Outcome / Year / Role / Services) and the counter: Body Medium/Tight-Medium */
+  .label,
+  .counter {
+    font: var(--type-body-medium-tight-medium);
+  }
+
   .title {
     font: var(--type-heading-h6-tight-bold);
+  }
+
+  /* Role and services: Body Medium/SemiBold */
+  .metaCopy {
+    font: var(--type-body-medium-semibold);
   }
 
   .mockup {
@@ -320,8 +329,8 @@
   }
 
   .meta {
-    flex: 0 1 242px;
-    min-width: 200px;
+    flex: 0 0 242px;
+    width: 242px;
     height: 564px;
     justify-content: flex-start;
     padding-left: var(--space-40);

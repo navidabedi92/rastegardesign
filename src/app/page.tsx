@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero/Hero";
 import WorkSection from "@/components/WorkSection/WorkSection";
-import { sectionIds } from "@/content/site";
+import AboutSection from "@/components/AboutSection/AboutSection";
 
 /**
  * Home. Sections are built one at a time (BRIEF §10):
@@ -11,7 +11,7 @@ export default function HomePage() {
     <>
       <Hero />
       <WorkSection />
-      <section id={sectionIds.about} className="scroll-target" aria-label="About" />
+      <AboutSection />
     </>
   );
 }

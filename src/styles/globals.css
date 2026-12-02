@@ -22,7 +22,13 @@ html {
   scrollbar-gutter: stable;
 }
 
+/*
+ * <body> is the "page" container: every breakpoint (@container page ...) is measured
+ * on the width the page really has. On Windows the scrollbar takes ~15–17px of the
+ * window, so window-based media queries would give a layout less than its Figma width.
+ */
 body {
+  container: page / inline-size;
   background-color: var(--color-neutral-1000);
   color: var(--color-neutral-0);
   font: var(--type-body-medium-medium);
@@ -112,13 +118,13 @@ ol {
 }
 
 /* Breakpoint visibility helpers */
-@media (max-width: 767.98px) {
+@container page (max-width: 833.98px) {
   .hide-mobile {
     display: none !important;
   }
 }
 
-@media (min-width: 768px) {
+@container page (min-width: 834px) {
   .show-mobile-only {
     display: none !important;
   }

@@ -1,5 +1,5 @@
 /*
- * Figma: Hero Section (Home) — mobile first, then tablet (≥768) and desktop (≥1280).
+ * Figma: Hero Section (Home) — mobile first, then tablet (≥834) and desktop (≥1440).
  * Fills the first screen (min-height: 100svh); Figma padding and gaps are kept as-is,
  * so on short screens the hero simply gets taller than the screen.
  */
@@ -42,7 +42,7 @@
   display: block;
 }
 
-@media (min-width: 375px) {
+@container page (min-width: 375px) {
   .heading {
     /* "MAKING SENSE OF" is ~9.31× the font size wide → 10.6% of the container keeps it on one line */
     font-size: min(36px, 10.6cqi);
@@ -123,7 +123,7 @@
 }
 
 /* ── Tablet ───────────────────────────────────────────────── */
-@media (min-width: 768px) {
+@container page (min-width: 834px) {
   .heading {
     font: var(--type-heading-h4-tight-bold);
   }
@@ -165,7 +165,7 @@
 }
 
 /* ── Desktop ──────────────────────────────────────────────── */
-@media (min-width: 1280px) {
+@container page (min-width: 1440px) {
   .heading {
     font: var(--type-heading-h2-tight-bold);
   }
