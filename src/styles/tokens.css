@@ -1,0 +1,208 @@
+/*
+ * Design tokens — generated from the Figma file "Portfolio" (KR3S0ESXixV4PxU7TZAni7).
+ *   Colors     → local paint styles
+ *   Type       → local text styles
+ *   Spacing    → variable collection "Spacing"
+ *   Layout     → variable collection "Layout" (modes Desktop / Tablet / Mobile)
+ *
+ * Breakpoints (BRIEF §3), mobile-first:
+ *   < 768px      Mobile mode   (:root)
+ *   768–1279px   Tablet mode   (@media (min-width: 768px))
+ *   ≥ 1280px     Desktop mode  (@media (min-width: 1280px))
+ *
+ * Components must use these properties only — no raw values.
+ */
+
+:root {
+  /* ── Colors (paint styles) ─────────────────────────────── */
+  --color-neutral-0: #ffffff;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #d9d9dd;
+  --color-neutral-300: #bdbdc1;
+  --color-neutral-400: #a0a0a3;
+  --color-neutral-500: #6f6f73;
+  --color-neutral-600: #3a3a3f;
+  --color-neutral-700: #2a2a2e;
+  --color-neutral-800: #1f1f21;
+  --color-neutral-850: #141416;
+  --color-neutral-900: #101012;
+  --color-neutral-950: #0a0a0a;
+  --color-neutral-1000: #000000;
+  --color-brand-accent: #ffb63f;
+  --color-brand-80: #a36a0d;
+  --color-cool-50: #eff5f9;
+  --color-cool-100: #a7cce4;
+  --color-cool-900: #0a1f2d;
+
+  /* ── Font families (self-hosted, set by next/font in layout.tsx) ── */
+  --font-family-inter: var(--font-inter), system-ui, sans-serif;
+  --font-family-inter-tight: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+
+  /* ── Text styles: font shorthand (weight size/line-height family) ── */
+  --type-heading-h1-tight-bold: 700 148px/1 var(--font-family-inter-tight);
+  --type-heading-h2-tight-bold: 700 96px/1.2 var(--font-family-inter-tight);
+  --type-heading-h3-bold: 700 86px/1.2 var(--font-family-inter);
+  --type-heading-h4-tight-bold: 700 68px/1.2 var(--font-family-inter-tight);
+  --type-heading-h5-tight-bold: 700 60px/1.2 var(--font-family-inter-tight);
+  --type-heading-h6-tight-bold: 700 48px/1.2 var(--font-family-inter-tight);
+  --type-heading-h6-tight: 500 48px/1.2 var(--font-family-inter-tight);
+  --type-heading-h7-bold: 700 36px/1.4 var(--font-family-inter);
+  --type-heading-h7-bold-lh120: 700 36px/1.2 var(--font-family-inter);
+  --type-heading-h8-bold: 700 28px/1.4 var(--font-family-inter);
+  --type-heading-h9-bold: 700 24px/1.2 var(--font-family-inter);
+  --type-heading-h8-tight-semibold: 600 28px/1.2 var(--font-family-inter-tight);
+  --type-heading-h8-tight: 500 28px/1.2 var(--font-family-inter-tight);
+
+  --type-body-2xlarge-medium: 500 24px/1.4 var(--font-family-inter);
+  --type-body-2xlarge-semibold: 600 24px/1.2 var(--font-family-inter);
+  --type-body-xlarge-bold: 700 20px/1.4 var(--font-family-inter);
+  --type-body-xlarge-tight-bold: 700 20px/1.2 var(--font-family-inter-tight);
+  --type-body-xlarge-medium: 500 20px/1.6 var(--font-family-inter);
+  --type-body-xlarge-medium-lh140: 500 20px/1.4 var(--font-family-inter);
+  --type-body-large-bold: 700 18px/1.4 var(--font-family-inter);
+  --type-body-large-tight-medium: 500 18px/1.6 var(--font-family-inter-tight);
+  --type-body-large-medium: 500 18px/1.6 var(--font-family-inter);
+  --type-body-large-medium-lh140: 500 18px/1.4 var(--font-family-inter);
+  --type-body-medium-tight-medium: 500 16px/1.4 var(--font-family-inter-tight);
+  --type-body-medium-tight-medium-lh120: 500 16px/1.2 var(--font-family-inter-tight);
+  --type-body-medium-medium: 500 16px/1.6 var(--font-family-inter);
+  --type-body-medium-bold: 700 16px/1.4 var(--font-family-inter);
+  --type-body-small-semibold: 600 14px/1.4 var(--font-family-inter);
+  --type-body-small-medium: 500 14px/1.4 var(--font-family-inter);
+  --type-body-small-tight-medium: 500 14px/1.4 var(--font-family-inter-tight);
+  --type-body-xsmall-semibold: 600 12px/1.4 var(--font-family-inter);
+  --type-body-2xsmall-semibold: 600 10px/1.4 var(--font-family-inter);
+
+  /* ── Spacing (collection "Spacing") ────────────────────── */
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-68: 68px;
+  --space-80: 80px;
+  --space-84: 84px;
+  --space-96: 96px;
+  --space-112: 112px;
+  --space-120: 120px;
+  --space-136: 136px;
+  --space-160: 160px;
+  --space-168: 168px;
+  --space-172: 172px;
+  --space-200: 200px;
+  --space-260: 260px;
+  --space-280: 280px;
+  --space-300: 300px;
+
+  /* ── Layout (collection "Layout") — Mobile mode ────────── */
+  --page-margin: var(--space-24);
+  --page-margin-wide: var(--space-16);
+  --section-padding-top: var(--space-120);
+  --section-padding-top-lg: var(--space-120);
+  --footer-padding-bottom: var(--space-64);
+  --footer-content-gap: var(--space-48);
+  --home-hero-padding-top: var(--space-200);
+  --home-hero-padding-bottom: var(--space-48);
+  --home-hero-content-gap: var(--space-32);
+  --home-hero-heading-gap: var(--space-8);
+  --home-hero-intro-gap: var(--space-32);
+  --home-work-padding-top: var(--space-80);
+  --home-work-projects-gap: var(--space-48);
+  --home-about-block-gap: var(--space-96);
+  --home-about-heading-gap: var(--space-40);
+  --home-about-label-gap: var(--space-12);
+  --home-experience-heading-gap: var(--space-48);
+  --home-experience-list-gap: var(--space-64);
+  --case-study-hero-padding-top: var(--space-172);
+  --case-study-hero-content-gap: var(--space-48);
+  --case-study-overview-padding-top: var(--space-68);
+  --case-study-overview-gap: var(--space-68);
+  --case-study-section-content-gap: var(--space-120);
+  --case-study-group-gap: var(--space-64);
+
+  /* Container max widths (BRIEF §3) */
+  --container-max: 342px;
+  /* Mobile: wide containers fill the screen minus page/margin-wide on each side */
+  --container-max-wide: none;
+  /* Navbar inner Container (Navbar-mobile → Container) */
+  --navbar-container-max: 600px;
+  /* Height of the fixed navbar; used as scroll-margin-top for section anchors */
+  --navbar-height: 80px;
+}
+
+/* ── Tablet mode ─────────────────────────────────────────── */
+@media (min-width: 768px) {
+  :root {
+    --page-margin: var(--space-40);
+    --page-margin-wide: var(--space-16);
+    --section-padding-top: var(--space-120);
+    --section-padding-top-lg: var(--space-200);
+    --footer-padding-bottom: var(--space-300);
+    --footer-content-gap: var(--space-48);
+    --home-hero-padding-top: var(--space-260);
+    --home-hero-padding-bottom: var(--space-48);
+    --home-hero-content-gap: var(--space-40);
+    --home-hero-heading-gap: var(--space-16);
+    --home-hero-intro-gap: var(--space-68);
+    --home-work-padding-top: var(--space-80);
+    --home-work-projects-gap: var(--space-64);
+    --home-about-block-gap: var(--space-168);
+    --home-about-heading-gap: var(--space-48);
+    --home-about-label-gap: var(--space-16);
+    --home-experience-heading-gap: var(--space-48);
+    --home-experience-list-gap: var(--space-84);
+    --case-study-hero-padding-top: var(--space-200);
+    --case-study-hero-content-gap: var(--space-48);
+    --case-study-overview-padding-top: var(--space-68);
+    --case-study-overview-gap: var(--space-68);
+    --case-study-section-content-gap: var(--space-120);
+    --case-study-group-gap: var(--space-80);
+
+    --container-max: 754px;
+    --container-max-wide: 802px;
+    --navbar-container-max: 1200px;
+    --navbar-height: 80px;
+  }
+}
+
+/* ── Desktop mode ────────────────────────────────────────── */
+@media (min-width: 1280px) {
+  :root {
+    --page-margin: var(--space-120);
+    --page-margin-wide: var(--space-120);
+    --section-padding-top: var(--space-120);
+    --section-padding-top-lg: var(--space-200);
+    --footer-padding-bottom: var(--space-300);
+    --footer-content-gap: var(--space-48);
+    --home-hero-padding-top: var(--space-280);
+    --home-hero-padding-bottom: var(--space-48);
+    --home-hero-content-gap: var(--space-200);
+    --home-hero-heading-gap: var(--space-36);
+    --home-hero-intro-gap: var(--space-68);
+    --home-work-padding-top: var(--space-160);
+    --home-work-projects-gap: var(--space-64);
+    --home-about-block-gap: var(--space-200);
+    --home-about-heading-gap: var(--space-48);
+    --home-about-label-gap: var(--space-16);
+    --home-experience-heading-gap: var(--space-56);
+    --home-experience-list-gap: var(--space-84);
+    --case-study-hero-padding-top: var(--space-200);
+    --case-study-hero-content-gap: var(--space-68);
+    --case-study-overview-padding-top: var(--space-68);
+    --case-study-overview-gap: var(--space-120);
+    --case-study-section-content-gap: var(--space-120);
+    --case-study-group-gap: var(--space-120);
+
+    --container-max: 1200px;
+    --container-max-wide: 1600px;
+    --navbar-container-max: 1400px;
+    --navbar-height: 77px;
+  }
+}

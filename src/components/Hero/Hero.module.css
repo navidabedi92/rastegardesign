@@ -1,0 +1,222 @@
+/*
+ * Figma: Hero Section (Home) — mobile first, then tablet (≥768) and desktop (≥1280).
+ * Fills the first screen (min-height: 100svh); Figma padding and gaps are kept as-is,
+ * so on short screens the hero simply gets taller than the screen.
+ */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: var(--home-hero-padding-top) var(--page-margin) var(--home-hero-padding-bottom);
+  overflow: clip;
+}
+
+/* Hero Container (also the size reference for the mobile heading, see below) */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-hero-content-gap);
+  container-type: inline-size;
+}
+
+/* ── Heading Container ────────────────────────────────────── */
+
+/*
+ * Mobile heading size (Heading/H7 Bold-LH120, 36px in Figma):
+ *   < 375px     32px
+ *   375–389px   shrinks just enough for "MAKING SENSE OF" to fit on one line
+ *   ≥ 390px     36px, as in Figma
+ */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-hero-heading-gap);
+  font: var(--type-heading-h7-bold-lh120);
+  font-size: 32px;
+  color: var(--color-neutral-0);
+}
+
+.line {
+  display: block;
+}
+
+@media (min-width: 375px) {
+  .heading {
+    /* "MAKING SENSE OF" is ~9.31× the font size wide → 10.6% of the container keeps it on one line */
+    font-size: min(36px, 10.6cqi);
+  }
+
+  .lineText {
+    white-space: nowrap;
+  }
+}
+
+/* Shapes: not in the mobile frame */
+.decorationSquare,
+.decorationGrid {
+  display: none;
+}
+
+/* Big Square: 47×59 box, grey 20×20 square at (13.5, 19.5) */
+.bigSquare {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 47px;
+  height: 59px;
+}
+
+.bigSquareGrey {
+  position: absolute;
+  left: 13.5px;
+  top: 19.5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 4.5px;
+  background-color: var(--color-neutral-100);
+  opacity: 0.26;
+}
+
+/* Square Grid: 3.3px dots, Neutral/100 at 26% */
+.grid {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(4, 3.3px);
+  grid-auto-rows: 3.3px;
+  gap: 14.7px; /* 18px pitch on tablet */
+  padding: 6.55px;
+}
+
+.cell {
+  border-radius: 0.9px;
+  background-color: var(--color-neutral-100);
+  opacity: 0.26;
+}
+
+.cellDesktopOnly {
+  display: none;
+}
+
+/* ── Intro Container ──────────────────────────────────────── */
+
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--home-hero-intro-gap);
+}
+
+.introCopy {
+  width: 100%;
+  font: var(--type-body-large-tight-medium);
+  color: var(--color-neutral-0);
+}
+
+/* Avatar Container: absolute, pinned to the right (Figma constraints: right / top) */
+.avatar {
+  position: absolute;
+  right: 0;
+  top: 237px;
+}
+
+/* ── Tablet ───────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .heading {
+    font: var(--type-heading-h4-tight-bold);
+  }
+
+  /* Copy Container: text + shape in one row */
+  .line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-48);
+  }
+
+  .lineText {
+    flex: none;
+  }
+
+  /* Row 1 shape: Fill, max 249, Big Square at the left */
+  .decorationSquare {
+    display: flex;
+    align-items: center;
+    gap: var(--space-10);
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 249px;
+  }
+
+  /* Row 2 shape: Fill, max 182, grid aligned right */
+  .decorationGrid {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 182px;
+  }
+
+  .avatar {
+    top: 103px;
+  }
+}
+
+/* ── Desktop ──────────────────────────────────────────────── */
+@media (min-width: 1280px) {
+  .heading {
+    font: var(--type-heading-h2-tight-bold);
+  }
+
+  .line {
+    gap: var(--space-64);
+  }
+
+  /* Row 2: shape is Fixed 182, "MESSY SYSTEMS" fills the rest */
+  .decorationGrid {
+    flex: 0 0 182px;
+  }
+
+  .lineTwo .lineText {
+    flex: 1 1 0;
+  }
+
+  .grid {
+    grid-template-columns: repeat(5, 3.3px);
+    gap: 16.7px; /* 20px pitch */
+    padding: 8.35px;
+  }
+
+  .cellDesktopOnly {
+    display: block;
+  }
+
+  /* Intro: one row — Say Hello · copy (Fill, max 564) · Contact Button, space between */
+  .intro {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .introCopy {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 564px;
+  }
+
+  .sayHello {
+    order: -1;
+  }
+
+  /*
+   * Desktop: the avatar belongs to the Hero Container in Figma (right 8, top 253),
+   * i.e. 13px above the bottom of the 266px heading, inside the content gap.
+   */
+  .avatar {
+    right: 8px;
+    top: calc(-13px - var(--home-hero-content-gap));
+  }
+}

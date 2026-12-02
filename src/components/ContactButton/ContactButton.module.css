@@ -1,0 +1,48 @@
+/* Figma: Contact Button — 177×67 frame, decorations positioned as in the component. */
+
+.button {
+  position: relative;
+  display: block;
+  width: 177px;
+  height: 67px;
+  border-radius: 16px;
+}
+
+.stars,
+.glow {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.stars {
+  left: 10px;
+  top: 5px;
+  width: 160px;
+  height: 56px;
+}
+
+.glow {
+  left: -4px;
+  top: -4px;
+  width: 184px;
+  height: 74px;
+}
+
+.pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px var(--space-32);
+  /* Figma: stroke rgba(148,141,131,0.3), 3px inside */
+  border: 3px solid rgb(148 141 131 / 0.3);
+  border-radius: 16px;
+  background-image: linear-gradient(180.2deg, var(--color-cool-50) 33.168%, var(--color-cool-100) 119.57%);
+  font: var(--type-body-xlarge-tight-bold);
+  color: var(--color-cool-900);
+  white-space: nowrap;
+}

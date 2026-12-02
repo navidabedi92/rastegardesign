@@ -1,0 +1,146 @@
+{
+  "/images/avatar-desktop.webp": {
+    "width": 148,
+    "height": 148
+  },
+  "/images/avatar-mobile.webp": {
+    "width": 148,
+    "height": 148
+  },
+  "/images/avatar-tablet.webp": {
+    "width": 148,
+    "height": 148
+  },
+  "/images/barqarar-card-bg.webp": {
+    "width": 800,
+    "height": 1065
+  },
+  "/images/barqarar-card-desktop.webp": {
+    "width": 896,
+    "height": 1128
+  },
+  "/images/barqarar-card-mobile.webp": {
+    "width": 636,
+    "height": 800
+  },
+  "/images/barqarar-card-tablet.webp": {
+    "width": 600,
+    "height": 832
+  },
+  "/images/footer-ui-01-desktop.webp": {
+    "width": 886,
+    "height": 988
+  },
+  "/images/footer-ui-01-mobile.webp": {
+    "width": 117,
+    "height": 287
+  },
+  "/images/footer-ui-01-tablet.webp": {
+    "width": 257,
+    "height": 287
+  },
+  "/images/footer-ui-02-desktop.webp": {
+    "width": 886,
+    "height": 1314
+  },
+  "/images/footer-ui-02-mobile.webp": {
+    "width": 117,
+    "height": 381
+  },
+  "/images/footer-ui-02-tablet.webp": {
+    "width": 257,
+    "height": 381
+  },
+  "/images/footer-ui-03-desktop.webp": {
+    "width": 886,
+    "height": 1060
+  },
+  "/images/footer-ui-03-mobile.webp": {
+    "width": 117,
+    "height": 307
+  },
+  "/images/footer-ui-03-tablet.webp": {
+    "width": 256,
+    "height": 307
+  },
+  "/images/footer-ui-04-desktop.webp": {
+    "width": 886,
+    "height": 1265
+  },
+  "/images/footer-ui-04-mobile.webp": {
+    "width": 117,
+    "height": 366
+  },
+  "/images/footer-ui-04-tablet.webp": {
+    "width": 256,
+    "height": 366
+  },
+  "/images/footer-ui-05-desktop.webp": {
+    "width": 886,
+    "height": 1264
+  },
+  "/images/footer-ui-05-mobile.webp": {
+    "width": 117,
+    "height": 367
+  },
+  "/images/footer-ui-05-tablet.webp": {
+    "width": 257,
+    "height": 367
+  },
+  "/images/footer-ui-06-desktop.webp": {
+    "width": 886,
+    "height": 1676
+  },
+  "/images/footer-ui-06-mobile.webp": {
+    "width": 117,
+    "height": 486
+  },
+  "/images/footer-ui-06-tablet.webp": {
+    "width": 257,
+    "height": 486
+  },
+  "/images/footer-ui-07-desktop.webp": {
+    "width": 886,
+    "height": 1264
+  },
+  "/images/footer-ui-07-mobile.webp": {
+    "width": 117,
+    "height": 367
+  },
+  "/images/footer-ui-07-tablet.webp": {
+    "width": 257,
+    "height": 367
+  },
+  "/images/maknak-card-bg.webp": {
+    "width": 800,
+    "height": 1200
+  },
+  "/images/maknak-card-desktop.webp": {
+    "width": 896,
+    "height": 1128
+  },
+  "/images/maknak-card-mobile.webp": {
+    "width": 636,
+    "height": 800
+  },
+  "/images/maknak-card-tablet.webp": {
+    "width": 600,
+    "height": 832
+  },
+  "/images/moneyx-card-bg.webp": {
+    "width": 800,
+    "height": 600
+  },
+  "/images/moneyx-card-desktop.webp": {
+    "width": 896,
+    "height": 1128
+  },
+  "/images/moneyx-card-mobile.webp": {
+    "width": 636,
+    "height": 800
+  },
+  "/images/moneyx-card-tablet.webp": {
+    "width": 600,
+    "height": 832
+  }
+}

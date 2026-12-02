@@ -1,0 +1,7 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-8);
+  border-radius: 100px;
+  background-color: var(--color-neutral-800);
+}

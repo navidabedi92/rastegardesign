@@ -1,0 +1,341 @@
+/*
+ * Figma: Project Card — Type=Small (mobile, default here), Type=Medium (≥768),
+ * Type=Large (≥1280).
+ */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 32px;
+  /* Figma: drop shadow 0 −40, blur 40, spread 10, black 80% (tablet: 0 −30 / 30 / 5) */
+  box-shadow: 0 -40px 40px 10px rgb(0 0 0 / 0.8);
+}
+
+/* Card fill (image, Fill) */
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Figma background blur 40 ≈ CSS blur 20px; scaled up a little so the blurred edges stay inside */
+  filter: blur(20px);
+  transform: scale(1.1);
+}
+
+/* Figma: Noise Rectangle — Neutral/1000 at 30% + 10% black noise */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: color-mix(in srgb, var(--color-neutral-1000) 30%, transparent);
+}
+
+.overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/noise.png");
+  background-size: 64px 64px;
+  opacity: 0.1;
+}
+
+/* Whole card is clickable when it links to a case study */
+.link {
+  color: inherit;
+}
+
+.isLink .link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.isLink .link:focus-visible {
+  outline: none;
+}
+
+.isLink:has(.link:focus-visible) {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 4px;
+}
+
+/* ── Type=Small (mobile) ──────────────────────────────────── */
+
+/* Figma moves a lone last word to the line above it; text-wrap: pretty does the same */
+.card p {
+  text-wrap: pretty;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-48);
+  padding: var(--space-56) var(--space-20);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+  width: 100%;
+}
+
+.descriptionAndImpact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.description {
+  font: var(--type-body-large-tight-medium);
+  color: var(--color-neutral-0);
+}
+
+.impact,
+.metaGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.label {
+  font: var(--type-body-small-medium);
+  color: var(--color-neutral-300);
+}
+
+.impactCopy {
+  font: var(--type-body-medium-medium);
+  color: var(--color-neutral-0);
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+/* Project Counter: "01 / 03" with a bottom line */
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--color-neutral-300);
+  font: var(--type-body-small-medium);
+  color: var(--color-neutral-0);
+}
+
+.counterTotal {
+  color: var(--color-neutral-200);
+}
+
+.title {
+  font: var(--type-heading-h6-tight-bold);
+  color: var(--color-neutral-0);
+}
+
+/* Mockup: Fixed 318×400 in Figma; shrinks with the same shape on narrower phones */
+.mockup {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 318px;
+  aspect-ratio: 318 / 400;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Figma: 1px inside stroke, Neutral/600, drawn above the image */
+.mockup::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-neutral-600);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.mockup > picture {
+  width: 100%;
+  height: 100%;
+}
+
+.mockupImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.metaTop {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.year {
+  font: var(--type-body-xlarge-bold);
+  color: var(--color-neutral-0);
+}
+
+.metaCopy {
+  font: var(--type-body-small-semibold);
+  color: var(--color-neutral-0);
+}
+
+.services {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.onlyTablet {
+  display: none;
+}
+
+/* ── Type=Medium (tablet) ─────────────────────────────────── */
+@media (min-width: 768px) {
+  .card {
+    box-shadow: 0 -30px 30px 5px rgb(0 0 0 / 0.8);
+  }
+
+  /*
+   * Content: 200 + 36 + 300 + 36 + 122 (right column) = 694px between 54px paddings.
+   * On cards narrower than 802px the side padding shrinks (min 24px), so the right
+   * column keeps room for its text.
+   */
+  .content {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--space-36);
+    padding: var(--space-112) clamp(var(--space-24), calc((100% - 694px) / 2), 54px);
+  }
+
+  /* Space between, auto spacing (no minimum gap), as in Figma */
+  .info {
+    flex: 0 0 200px;
+    width: 200px;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .descriptionAndImpact {
+    gap: var(--space-40);
+  }
+
+  .description {
+    min-height: 112px;
+  }
+
+  .impactCopy {
+    min-height: 88px;
+  }
+
+  .title {
+    font: var(--type-heading-h7-bold-lh120);
+  }
+
+  .mockup {
+    width: 300px;
+    max-width: none;
+    height: 416px;
+    aspect-ratio: auto;
+  }
+
+  .meta {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: space-between;
+    gap: var(--space-80);
+  }
+
+  .metaTop {
+    gap: var(--space-80);
+  }
+
+  .year {
+    font: var(--type-body-large-bold);
+  }
+
+  .notTablet {
+    display: none;
+  }
+
+  .onlyTablet {
+    display: inline;
+  }
+}
+
+/* ── Type=Large (desktop) ─────────────────────────────────── */
+@media (min-width: 1280px) {
+  .card {
+    box-shadow: 0 -40px 40px 10px rgb(0 0 0 / 0.8);
+  }
+
+  /*
+   * Content: max 1200, centered in the card (cards grow to 1600).
+   * Columns 242 + 48 + 448 + 48 + 242 between 86px paddings. On cards narrower
+   * than 1200px the side columns shrink (min 200) and the padding shrinks (min 48).
+   */
+  .content {
+    align-items: center;
+    gap: var(--space-48);
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: var(--space-120) clamp(var(--space-48), calc((100% - 1028px) / 2), 86px);
+  }
+
+  .info {
+    flex: 0 1 242px;
+    width: auto;
+    min-width: 200px;
+    height: 564px;
+  }
+
+  .description,
+  .impactCopy {
+    max-width: 200px;
+  }
+
+  .title {
+    font: var(--type-heading-h6-tight-bold);
+  }
+
+  .mockup {
+    width: 448px;
+    height: 564px;
+  }
+
+  .meta {
+    flex: 0 1 242px;
+    min-width: 200px;
+    height: 564px;
+    justify-content: flex-start;
+    padding-left: var(--space-40);
+  }
+
+  .year {
+    font: var(--type-body-xlarge-bold);
+  }
+
+  .notTablet {
+    display: inline;
+  }
+
+  .onlyTablet {
+    display: none;
+  }
+}

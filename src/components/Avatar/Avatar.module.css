@@ -1,0 +1,22 @@
+.avatar {
+  position: relative;
+  width: 91px;
+  height: 91px;
+  flex-shrink: 0;
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 91px;
+  height: 91px;
+}
+
+.photo {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+}

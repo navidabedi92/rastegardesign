@@ -1,0 +1,11 @@
+.sayHello {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.label {
+  font: var(--type-body-small-tight-medium);
+  color: var(--color-neutral-0);
+  white-space: nowrap;
+}

@@ -1,0 +1,168 @@
+/*
+ * Figma: Navbar / Navbar-mobile.
+ * Always full screen width (not the fixed 1440/834/390 width from Figma),
+ * content inside page/margin.
+ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--page-margin);
+  /* Figma: Neutral/1000 at 50% + background blur */
+  background-color: color-mix(in srgb, var(--color-neutral-1000) 50%, transparent);
+  -webkit-backdrop-filter: blur(12.5px);
+  backdrop-filter: blur(12.5px);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--navbar-container-max);
+  margin-inline: auto;
+  border-bottom: 1px solid var(--color-neutral-900);
+}
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* "Get CV" (Figma Navbar Button, Type=Seconary) */
+.navInlineLink.accent,
+.navMobileLink.accent {
+  color: var(--color-brand-accent);
+}
+
+/*
+ * Hovered state (Figma Navbar Button, State=Hovered). Only on devices with a
+ * real pointer, so the color doesn't stick after a tap on a phone.
+ */
+@media (hover: hover) {
+  .navInlineLink:hover,
+  .navMobileLink:hover {
+    color: var(--color-neutral-200);
+  }
+
+  /* "Get CV" hovered: Brand/80 (both navbars) */
+  .navInlineLink.accent:hover,
+  .navMobileLink.accent:hover {
+    color: var(--color-brand-80);
+  }
+}
+
+/* ── Mobile (< 768px): Navbar-mobile ──────────────────────── */
+
+.container {
+  height: 80px;
+  padding-block: var(--space-20);
+}
+
+.navInline {
+  display: none;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.triggerLabel {
+  font: var(--type-body-xlarge-medium-lh140);
+  color: var(--color-neutral-0);
+}
+
+/* Open state (Figma State=Open04): full screen height */
+.isOpen {
+  height: 100dvh;
+}
+
+/* Same width as the navbar Container, so the links line up with its right edge */
+.navMobile {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: var(--navbar-container-max);
+  margin-top: var(--space-56);
+  margin-inline: auto;
+}
+
+.navMobile[hidden] {
+  display: none;
+}
+
+.navMobileList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-48);
+  width: 192px;
+}
+
+.navMobileLink {
+  display: block;
+  padding: var(--space-8) var(--space-12);
+  font: var(--type-heading-h6-tight);
+  color: var(--color-neutral-500);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── Tablet (768–1279px) ──────────────────────────────────── */
+@media (min-width: 768px) {
+  .container {
+    height: auto;
+    min-width: 600px;
+    padding: var(--space-20);
+  }
+
+  .trigger,
+  .navMobile,
+  .navMobile[hidden] {
+    display: none;
+  }
+
+  /* Figma: tablet Navbar is 80px tall with the container centered */
+  .navbar,
+  .isOpen {
+    height: 80px;
+    justify-content: center;
+  }
+
+  .navInline {
+    display: block;
+  }
+
+  .navInlineList {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-24);
+  }
+
+  .navInlineLink {
+    display: block;
+    padding: var(--space-8) var(--space-12);
+    font: var(--type-body-small-tight-medium);
+    color: var(--color-neutral-500);
+    white-space: nowrap;
+  }
+}
+
+/* ── Desktop (≥ 1280px) ───────────────────────────────────── */
+@media (min-width: 1280px) {
+  .navbar,
+  .isOpen {
+    height: auto;
+  }
+
+  .container {
+    padding: var(--space-20) var(--space-32);
+  }
+}
