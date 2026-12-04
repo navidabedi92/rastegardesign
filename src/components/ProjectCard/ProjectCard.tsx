@@ -17,15 +17,23 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Figma: Project Card — one component, three variants by screen size:
  * Type=Large (desktop) · Type=Medium (tablet) · Type=Small (mobile).
  * Projects with a case study are clickable (the whole card); the others are not.
+ * [data-cursor]: which cursor pill shows over the card (ProjectCursor).
  */
 export default function ProjectCard({ project, index, total }: Props) {
   const { card } = project;
   const labels = workSection.cardLabels;
 
   return (
-    <article className={`${styles.card} ${project.hasCaseStudy ? styles.isLink : ""}`}>
+    <article
+      className={`${styles.card} ${project.hasCaseStudy ? styles.isLink : ""} ${index > 1 ? styles.noShadow : ""}`}
+      data-cursor={project.hasCaseStudy ? "view" : "soon"}
+    >
       {/* Card fill: blurred, darkened project photo (Figma: image fill + Noise Rectangle) */}
       <img src={`/images/${card.background}.webp`} alt="" className={styles.background} loading="lazy" decoding="async" />
+      {card.mobileFill && (
+        // Mobile only: extra fill over the image (Figma), under the noise layer
+        <span className={styles.mobileFill} style={{ backgroundColor: card.mobileFill }} aria-hidden="true" />
+      )}
       <span className={styles.overlay} aria-hidden="true" />
 
       <div className={styles.content}>
@@ -50,7 +58,10 @@ export default function ProjectCard({ project, index, total }: Props) {
                   {project.name}
                 </Link>
               ) : (
-                project.name
+                <>
+                  {project.name}
+                  <span className="visually-hidden"> {workSection.comingSoonNote}</span>
+                </>
               )}
             </h3>
           </div>

@@ -8,25 +8,136 @@ import styles from "./Navbar.module.css";
 
 const HOME = "/";
 
+/**
+ * While a smooth navbar scroll runs, lay the Work card stack flat (no pinning,
+ * no recede; WorkSection.module.css) so the page arrives in one clean move.
+ * Only when the cards are off screen at the start, so nothing visibly snaps.
+ * Back to normal once the scroll has ended (or the user takes over).
+ */
+function flattenStackDuringScroll() {
+  const slots = document.querySelectorAll("[data-stack-slot]");
+  const onScreen = Array.from(slots).some((slot) => {
+    const r = slot.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  });
+  if (!slots.length || onScreen) return;
+
+  const root = document.documentElement;
+  root.setAttribute("data-nav-scrolling", "");
+  let done = false;
+  let frame = 0;
+  let last = window.scrollY;
+  let still = 0;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    cancelAnimationFrame(frame);
+    window.removeEventListener("scrollend", finish);
+    root.removeAttribute("data-nav-scrolling");
+  };
+  window.addEventListener("scrollend", finish);
+  // Fallback where scrollend is missing (and if no scroll happens at all):
+  // done once the position has not changed for ~10 frames.
+  const watch = () => {
+    if (Math.abs(window.scrollY - last) < 1) {
+      if (++still > 10) return finish();
+    } else {
+      still = 0;
+      last = window.scrollY;
+    }
+    frame = requestAnimationFrame(watch);
+  };
+  frame = requestAnimationFrame(watch);
+}
+
 /** Smooth-scroll to a Home section (jump with prefers-reduced-motion). */
 function scrollToSection(id: string) {
   const target = document.getElementById(id);
   if (!target) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // scroll-margin-top on the section keeps it clear of the fixed navbar
+  if (!reduce) flattenStackDuringScroll();
+  // scroll-margin-top on the section sets where it lands (globals.css, About)
   target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   history.pushState(null, "", `#${id}`);
+}
+
+/** Smooth-scroll back to the hero at the top of Home (jump with prefers-reduced-motion). */
+function scrollToTop() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) flattenStackDuringScroll();
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  // Drop a section hash (e.g. "/#about") so the address is plain "/" again
+  if (location.hash) history.pushState(null, "", HOME);
 }
 
 /** Tablet layout starts here (page width, see tokens.css). */
 const TABLET_MIN_WIDTH = 834;
 
-/** Figma: Navbar (≥834px) and Navbar-mobile (<834px), fixed to the top. */
+/**
+ * Active section (MOTION.md › Navbar active section): the item of the section
+ * the visitor is in turns Neutral/400 (CSS .isActive, with a short fade).
+ * "In a section" = the section crosses the focus line, 35% down the screen; in
+ * the hero nothing is active. Contact stands for the footer. On other pages
+ * (the case study) Work is active, as the case study belongs to Work.
+ */
+const ACTIVE_SECTIONS = ["work", "about", "contact"] as const;
+const FOCUS_LINE = 0.35;
+
+function sectionInView(): string | null {
+  const focus = window.innerHeight * FOCUS_LINE;
+  const atBottom = window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 2;
+  let active: string | null = null;
+  for (const id of ACTIVE_SECTIONS) {
+    const section = document.getElementById(id);
+    if (section && (section.getBoundingClientRect().top <= focus || (atBottom && id === "contact"))) active = id;
+  }
+  return active;
+}
+
+function useActiveSection(onHome: boolean): string | null {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    if (!onHome) {
+      setActive("work");
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setActive(sectionInView());
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    return () => {
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+      cancelAnimationFrame(frame);
+    };
+  }, [onHome]);
+  return active;
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const pathname = usePathname();
   const savedOverflow = useRef<string | null>(null);
+
+  // Entrance on Home (MOTION.md › Hero – entrance). The header is re-created on every
+  // page change and when the page comes back from the browser cache, so the entrance
+  // starts from the beginning each time Home is entered.
+  const [restored, setRestored] = useState(0);
+  useEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) setRestored((n) => n + 1);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   const lockScroll = () => {
     const root = document.documentElement;
@@ -69,6 +180,8 @@ export default function Navbar() {
     };
   }, [open, closeMenu]);
 
+  const activeSection = useActiveSection(pathname === HOME);
+
   // Never leave the page locked (e.g. on unmount)
   useEffect(() => () => unlockScroll(), []);
 
@@ -88,14 +201,27 @@ export default function Navbar() {
     }
   };
 
+  // Logo: on Home, scroll to the hero. Elsewhere, <Link> opens Home at the top.
+  const onLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    closeMenu();
+    if (pathname === HOME) {
+      e.preventDefault();
+      requestAnimationFrame(scrollToTop);
+    }
+  };
+
   const renderLink = (item: NavItem, className: string) => {
-    const cls = `${className} ${item.kind === "external" && item.accent ? styles.accent : ""}`;
+    const isActive = item.kind !== "external" && !!item.sectionId && item.sectionId === activeSection;
+    const cls = `${className} ${item.kind === "external" && item.accent ? styles.accent : ""} ${isActive ? styles.isActive : ""}`;
+    // Screen readers: "current location" on Home (not on the case study)
+    const current = isActive && pathname === HOME ? { "aria-current": "location" as const } : {};
     switch (item.kind) {
       case "section":
         return (
           <Link
             href={`${HOME}#${item.sectionId}`}
             className={cls}
+            {...current}
             onClick={(e) => onSectionClick(e, item.sectionId)}
           >
             {item.label}
@@ -103,7 +229,7 @@ export default function Navbar() {
         );
       case "mailto":
         return (
-          <a href={item.href} className={cls} onClick={closeMenu}>
+          <a href={item.href} className={cls} onClick={closeMenu} {...current}>
             {item.label}
           </a>
         );
@@ -117,9 +243,12 @@ export default function Navbar() {
   };
 
   return (
-    <header className={`${styles.navbar} ${open ? styles.isOpen : ""}`}>
+    <header
+      key={`${pathname}-${restored}`}
+      className={`${styles.navbar} ${open ? styles.isOpen : ""} ${pathname === HOME ? styles.enter : ""}`}
+    >
       <div className={styles.container}>
-        <Link href={HOME} className={styles.logo} aria-label="Zahra — home" onClick={closeMenu}>
+        <Link href={HOME} className={styles.logo} aria-label="Zahra — home" onClick={onLogoClick}>
           <img src="/icons/logo.svg" alt="" width={39} height={20} />
         </Link>
 
@@ -141,8 +270,20 @@ export default function Navbar() {
           onClick={toggleMenu}
           onPointerDown={clearKeyboardFocus}
         >
-          <span className={styles.triggerLabel}>{open ? "close" : "menu"}</span>
-          <img src={open ? "/icons/close.svg" : "/icons/menu.svg"} alt="" width={24} height={24} />
+          {/* Both labels share one spot and cross-fade; only the visible one is read out */}
+          <span className={styles.triggerLabels}>
+            <span className={styles.labelMenu} aria-hidden={open}>
+              menu
+            </span>
+            <span className={styles.labelClose} aria-hidden={!open}>
+              close
+            </span>
+          </span>
+          {/* Menu Icon: two lines that turn into the X (Figma: Navbar-mobile Closed ↔ Open) */}
+          <svg className={styles.menuIcon} width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path className={styles.lineTop} d="M4 6H20" />
+            <path className={styles.lineBottom} d="M4 18H20" />
+          </svg>
         </button>
       </div>
 

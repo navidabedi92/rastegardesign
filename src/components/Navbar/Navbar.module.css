@@ -39,6 +39,20 @@
   color: var(--color-brand-accent);
 }
 
+/* Active section (Navbar.tsx › useActiveSection): Neutral/400, fading in and
+   out like the hover (ease out, 300ms). Hover still wins while hovered. */
+.navInlineLink.isActive,
+.navMobileLink.isActive {
+  color: var(--color-neutral-400);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navInlineLink,
+  .navMobileLink {
+    transition: color 300ms cubic-bezier(0, 0, 0.58, 1);
+  }
+}
+
 /*
  * Hovered state (Figma Navbar Button, State=Hovered). Only on devices with a
  * real pointer, so the color doesn't stick after a tap on a phone.
@@ -49,10 +63,10 @@
     color: var(--color-neutral-200);
   }
 
-  /* "Get CV" hovered: Brand/80 (both navbars) */
+  /* "Get CV" hovered: Brand/300 (Figma Navbar Button, Type=Seconary, State=Hovered; both navbars) */
   .navInlineLink.accent:hover,
   .navMobileLink.accent:hover {
-    color: var(--color-brand-80);
+    color: var(--color-brand-300);
   }
 }
 
@@ -73,9 +87,83 @@
   gap: var(--space-12);
 }
 
-.triggerLabel {
+/* "menu" / "close": stacked in one cell, cross-fading. Both end 12px from the
+   icon, exactly where each sat before the animation was added. */
+.triggerLabels {
+  display: grid;
+}
+
+.labelMenu,
+.labelClose {
+  grid-area: 1 / 1;
+  justify-self: end;
   font: var(--type-body-xlarge-medium-lh140);
   color: var(--color-neutral-0);
+}
+
+.labelClose,
+.isOpen .labelMenu {
+  opacity: 0;
+}
+
+.isOpen .labelClose {
+  opacity: 1;
+}
+
+/* Menu Icon: Figma Vector2 / Vector1, 16px lines, 2px round stroke. Open: each
+   turns around its left end (top 48.39° clockwise, bottom 44.85° anticlockwise)
+   and they cross into the X. */
+.menuIcon {
+  flex: 0 0 auto;
+}
+
+.menuIcon path {
+  stroke: var(--color-neutral-0);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-box: view-box;
+}
+
+.lineTop {
+  transform-origin: 4px 6px;
+}
+
+.lineBottom {
+  transform-origin: 4px 18px;
+}
+
+.isOpen .lineTop {
+  transform: rotate(48.39deg);
+}
+
+.isOpen .lineBottom {
+  transform: rotate(-44.85deg);
+}
+
+/* Figma Smart Animate, Ease out: opening 100ms (Closed → Open), closing 300ms
+   (Open → Closed). The duration on the state being entered applies. */
+@media (prefers-reduced-motion: no-preference) {
+  .labelMenu,
+  .labelClose,
+  .menuIcon path {
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  .labelMenu,
+  .labelClose {
+    transition-property: opacity;
+  }
+
+  .menuIcon path {
+    transition-property: transform;
+  }
+
+  .isOpen .labelMenu,
+  .isOpen .labelClose,
+  .isOpen .menuIcon path {
+    transition-duration: 100ms;
+  }
 }
 
 /* Open state (Figma State=Open04): full screen height */
@@ -103,6 +191,43 @@
   align-items: flex-end;
   gap: var(--space-48);
   width: 192px;
+}
+
+/*
+ * Opening: the items unfold one after another (not in Figma; MOTION.md › Mobile
+ * menu). Each grows from its top right edge, from a little smaller, opening
+ * downward like a card while fading in; 60ms apart, 0.5s, soft ease-out.
+ * Runs every time the menu opens (the list is shown again). Reduced motion: none.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .navMobileList > li {
+    transform-origin: top right;
+    animation: menuItemUnfold 0.5s cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards;
+  }
+
+  .navMobileList > li:nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  .navMobileList > li:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .navMobileList > li:nth-child(4) {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes menuItemUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+    clip-path: inset(0 0 100% 0 round 8px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 8px);
+  }
 }
 
 .navMobileLink {
@@ -164,5 +289,22 @@
 
   .container {
     padding: var(--space-20) var(--space-32);
+  }
+}
+
+/* ── Entrance on Home (MOTION.md › Hero – entrance) ───────────
+ * All sizes: first thing on the page, comes down from above (40px) and fades in, soft
+ * and smooth; the hero heading follows 0.5s later (Hero.module.css).
+ * Reduced motion: no entrance. `backwards` leaves no transform behind. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: navbarFromAbove 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
+@keyframes navbarFromAbove {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
   }
 }

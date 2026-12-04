@@ -85,7 +85,10 @@
 
 /* Say Hello: see components/SayHello; only its order changes here (desktop) */
 
-/* ── Animated Background (static for now) ─────────────────── */
+/* ── Animated Background ──────────────────────────────────────
+ * Columns drift endlessly (Footer.tsx › FooterBackground): one set of shots
+ * (--period) per loop, linear, at Figma's speed (--duration from the data).
+ * --dir: −1 up, 1 down. Per size: --top / --period / --duration -d -t -m. */
 
 .background {
   position: absolute;
@@ -103,6 +106,8 @@
 }
 
 .column {
+  --period: var(--period-m);
+  --duration: var(--duration-m);
   position: absolute;
   top: var(--top-m);
   width: 30.76%;
@@ -110,6 +115,19 @@
   flex-direction: column;
   gap: 27.8px;
   opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .column {
+    animation: footerColumnDrift var(--duration) linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes footerColumnDrift {
+  to {
+    transform: translateY(calc(var(--dir) * var(--period)));
+  }
 }
 
 .column:nth-child(1) {
@@ -189,6 +207,8 @@
   }
 
   .column {
+    --period: var(--period-t);
+    --duration: var(--duration-t);
     top: var(--top-t);
   }
 
@@ -232,6 +252,8 @@
   }
 
   .column {
+    --period: var(--period-d);
+    --duration: var(--duration-d);
     top: var(--top-d);
     gap: var(--space-48);
   }

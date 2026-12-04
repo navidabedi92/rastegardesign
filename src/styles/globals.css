@@ -129,3 +129,40 @@ ol {
     display: none !important;
   }
 }
+
+/* ── Gentle entrance on scroll (RevealOnScroll.tsx) ──────────
+ * Home sections below the hero. As in the reference video (motion2.mp4):
+ * a short 24px rise into place with a fade, 0.9s, ease-in-out.
+ * Hidden only when JS has flagged <html> before the first paint
+ * (data-reveal-ready, see layout.tsx) and motion is allowed, so the content
+ * is never lost without JS or with reduced motion.
+ * [data-reveal="mobile"]: enters this way on mobile only (Work cards 2+, which
+ * arrive through the card stack on tablet and desktop).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-reveal-ready] [data-reveal] {
+    transition:
+      opacity 0.9s cubic-bezier(0.37, 0, 0.63, 1) var(--reveal-delay, 0s),
+      transform 0.9s cubic-bezier(0.37, 0, 0.63, 1) var(--reveal-delay, 0s);
+  }
+
+  :root[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  @container page (min-width: 834px) {
+    :root[data-reveal-ready] [data-reveal="mobile"]:not([data-revealed]) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Project cards keep the real cursor; the label (ProjectCursor) follows next
+   to it. Cards without a case study aren't clickable: the plain arrow all over
+   them (not the text cursor over their copy). Moneyx: the hand (its link covers it). */
+[data-cursor="soon"],
+[data-cursor="soon"] * {
+  cursor: default;
+}

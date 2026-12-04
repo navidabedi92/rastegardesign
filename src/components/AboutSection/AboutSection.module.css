@@ -9,6 +9,13 @@
   overflow: clip;
 }
 
+/* Navbar "About" lands with the section's own top padding under the navbar
+   (not below it): the navbar is see-through, so landing lower let the bottom
+   of the last project card show through it. */
+.section:global(.scroll-target) {
+  scroll-margin-top: 0;
+}
+
 /* About Container: max 342 / 754 / 1200, gap home/about-block-gap, clips content */
 .container {
   display: flex;
@@ -52,15 +59,45 @@
  * Static for now: the row is placed where Figma shows it (first photo's x in the
  * frame: −746 / −204 / −20), photos 140px apart.
  */
+/*
+ * Photos 1–5 drift right to left at a constant speed, endlessly (reference
+ * video motion5.mp4: ~80px/s on desktop). The track holds the five photos
+ * twice; one loop moves it by exactly one set (5 × (photo + gap)), so the
+ * second set lands where the first started and the loop is seamless.
+ * Starts from the Figma layout's offset (--marquee-start). Mobile photos are
+ * smaller, so gap and speed scale with them: gap 96 (design system space-96;
+ * Figma's 140 is too sparse on a phone), same 23.5s per loop.
+ * Reduced motion: the row stays as in Figma.
+ */
 .marqueeTrack {
+  --marquee-item: 160px;
+  --marquee-gap: var(--space-96);
+  --marquee-start: -746px;
+  --marquee-duration: 23.5s; /* 1280px per loop ≈ 54px/s */
   display: flex;
-  gap: 140px;
-  transform: translateX(-746px);
+  width: max-content;
+  transform: translateX(var(--marquee-start));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marqueeTrack {
+    animation: marquee var(--marquee-duration) linear infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(var(--marquee-start));
+  }
+  to {
+    transform: translateX(calc(var(--marquee-start) - 5 * (var(--marquee-item) + var(--marquee-gap))));
+  }
 }
 
 .marqueeItem {
   flex: 0 0 auto;
-  width: 160px;
+  width: var(--marquee-item);
+  margin-right: var(--marquee-gap);
   height: 113px;
   border-radius: 11.13px;
   overflow: hidden;
@@ -221,11 +258,12 @@
   }
 
   .marqueeTrack {
-    transform: translateX(-204px);
+    --marquee-item: 237px;
+    --marquee-gap: 140px;
+    --marquee-start: -204px; /* 1885px per loop ≈ 80px/s */
   }
 
   .marqueeItem {
-    width: 237px;
     height: 168px;
     border-radius: 12px;
   }
@@ -261,11 +299,13 @@
 /* ── Desktop ──────────────────────────────────────────────── */
 @container page (min-width: 1440px) {
   /* Row, gap 136: About Copy (Fixed 680, padding 20 / 0) · profile photo (384×527).
-     The photo row is placed in About Intro itself, at its bottom left. */
+     The photo row is placed in About Intro itself, at its bottom left.
+     The intro is as tall as the profile photo (the visual is laid over it). */
   .intro {
     flex-direction: row;
     align-items: flex-start;
     gap: var(--space-136);
+    min-height: 527px;
   }
 
   .copy {
@@ -274,8 +314,20 @@
     padding-block: var(--space-20);
   }
 
+  /* Photo row + profile photo share one box (so they can enter together, after
+     the text): laid over the whole intro, same spots as Figma. Profile photo
+     after the copy column and the gap (680 + 136); row at the bottom left, as
+     before. Clicks and text selection pass through to the copy. */
   .visual {
-    display: contents;
+    position: absolute;
+    inset: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    pointer-events: none;
+  }
+
+  .visual .profile {
+    margin-left: calc(680px + var(--space-136));
   }
 
   .marquee {
@@ -283,7 +335,7 @@
   }
 
   .marqueeTrack {
-    transform: translateX(-20px);
+    --marquee-start: -20px;
   }
 
   .profile {

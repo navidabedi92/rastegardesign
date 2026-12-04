@@ -5,3 +5,19 @@
   border-radius: 100px;
   background-color: var(--color-neutral-800);
 }
+
+/* State=Hovered: Neutral/700 fill. Only with a real pointer, so it doesn't stick
+   after a tap on a phone. */
+@media (hover: hover) {
+  .button:hover {
+    background-color: var(--color-neutral-700);
+  }
+}
+
+/* Figma: On hover → Change to Hovered, Smart Animate, Ease out, 300ms
+   (and back the same way when the pointer leaves). */
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: background-color 300ms cubic-bezier(0, 0, 0.58, 1);
+  }
+}

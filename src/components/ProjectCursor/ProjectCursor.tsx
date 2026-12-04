@@ -1,0 +1,117 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import styles from "./ProjectCursor.module.css";
+
+type Variant = "view" | "soon";
+
+/**
+ * Figma: Project Hover2 — the cursor over a project card (mouse only).
+ * Status=Available ("View →") on cards with a case study, Status=Coming Soon
+ * on the others; cards say which via [data-cursor="view" | "soon"].
+ *
+ * The real cursor stays (hand on Moneyx, arrow on the others); the pill sits
+ * next to it (20px right and down) and follows it with a light easing. It fades
+ * and scales in on entering a card and disappears at once on leaving. The card under
+ * the pointer is checked on every move and scroll, so it stays right while the
+ * stacked cards slide under a still mouse. Touch screens: nothing (no hover).
+ * Reduced motion: no easing or scaling, it just follows.
+ */
+const FOLLOW = 0.35; // share of the remaining distance per frame (~60fps)
+
+export default function ProjectCursor({ labels }: { labels: Record<Variant, string> }) {
+  const pill = useRef<HTMLDivElement>(null);
+  const [variant, setVariant] = useState<Variant | null>(null);
+  const [shown, setShown] = useState<Variant>("view");
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const el = pill.current;
+    if (!el) return;
+
+    let target = { x: 0, y: 0 };
+    let pos = { x: 0, y: 0 };
+    let hasPointer = false;
+    let frame = 0;
+    let current: Variant | null = null;
+
+    const place = () => el.style.setProperty("transform", `translate3d(${pos.x}px, ${pos.y}px, 0)`);
+
+    const tick = () => {
+      frame = 0;
+      const follow = reducedMotion.matches ? 1 : FOLLOW;
+      pos = { x: pos.x + (target.x - pos.x) * follow, y: pos.y + (target.y - pos.y) * follow };
+      if (Math.abs(target.x - pos.x) < 0.1 && Math.abs(target.y - pos.y) < 0.1) pos = { ...target };
+      place();
+      if (pos.x !== target.x || pos.y !== target.y) frame = requestAnimationFrame(tick);
+    };
+
+    const check = () => {
+      if (!hasPointer) return;
+      const card = document.elementFromPoint(target.x, target.y)?.closest<HTMLElement>("[data-cursor]");
+      const next = (card?.dataset.cursor as Variant | undefined) ?? null;
+      if (next === current) return;
+      // Entering from outside: start right at the pointer (no glide in)
+      if (!current && next) {
+        pos = { ...target };
+        place();
+      }
+      current = next;
+      setVariant(next);
+      if (next) setShown(next);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      hasPointer = true;
+      target = { x: e.clientX, y: e.clientY };
+      check();
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onLeaveWindow = (e: MouseEvent) => {
+      if (e.relatedTarget) return;
+      hasPointer = false;
+      current = null;
+      setVariant(null);
+    };
+
+    const enable = () => {
+      if (!finePointer.matches) return disable();
+      window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("scroll", check, { passive: true });
+      document.addEventListener("mouseout", onLeaveWindow);
+    };
+    const disable = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", check);
+      document.removeEventListener("mouseout", onLeaveWindow);
+      hasPointer = false;
+      current = null;
+      setVariant(null);
+    };
+
+    enable();
+    finePointer.addEventListener("change", enable);
+    return () => {
+      finePointer.removeEventListener("change", enable);
+      disable();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={pill} className={styles.cursor} aria-hidden="true">
+      <div className={`${styles.pill} ${variant ? styles.isVisible : ""}`}>
+        <span className={styles.label}>{labels[shown]}</span>
+        {shown === "view" && (
+          // Pill Icon (Figma): arrow, 12×12
+          <svg className={styles.icon} width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M9.87109 6.13721L2.37109 6.13721" />
+            <path d="M6.85156 9.14901L9.87656 6.13701L6.85156 3.12451" />
+          </svg>
+        )}
+      </div>
+    </div>
+  );
+}

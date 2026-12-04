@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
 
@@ -39,13 +40,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={`${inter.variable} ${interTight.variable}`}>
+    <html lang="en" dir="ltr" className={`${inter.variable} ${interTight.variable}`} suppressHydrationWarning>
       <body>
+        {/* Before the first paint: lets globals.css hide [data-reveal] content until it
+            scrolls into view (RevealOnScroll). Without JS nothing is hidden. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-reveal-ready","")' }} />
         {/* .site carries the breakpoint values (see tokens.css) */}
         <div className="site">
           <Navbar />
           <main>{children}</main>
           <Footer />
+          {/* Gentle entrances on scroll ([data-reveal]), on every page */}
+          <RevealOnScroll />
         </div>
       </body>
     </html>

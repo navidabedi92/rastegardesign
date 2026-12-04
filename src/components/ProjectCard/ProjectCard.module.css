@@ -26,6 +26,20 @@
   transform: scale(1.1);
 }
 
+/* Mobile only: the project's extra fill over the image (data: card.mobileFill).
+   Same layer as the overlay; it comes first, so the overlay stays on top. */
+.mobileFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+@container page (min-width: 834px) {
+  .mobileFill {
+    display: none;
+  }
+}
+
 /* Figma: Noise Rectangle — Neutral/1000 at 30% + 10% black noise */
 .overlay {
   position: absolute;
@@ -347,4 +361,9 @@
   .onlyTablet {
     display: none;
   }
+}
+
+/* Figma: only the first card has the drop shadow (cards 2 and 3: none, all sizes) */
+.card.noShadow {
+  box-shadow: none;
 }

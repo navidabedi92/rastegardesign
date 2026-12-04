@@ -20,6 +20,13 @@ export const workSection = {
     role: "Role",
     services: "Services",
   },
+  /** Cursor over a card (Figma: Project Hover2): with / without a case study */
+  cursor: {
+    view: "View",
+    soon: "Coming soon",
+  },
+  /** Read out after the name of a card without a case study (the cursor is visual only) */
+  comingSoonNote: "(case study coming soon)",
 };
 
 /** About Section — About Intro and Work Experience (Figma: About Section). */
@@ -30,9 +37,11 @@ export const about = {
     image: "profile-photo",
     alt: "Portrait of Zahra in a light shirt against a dark brick wall",
   },
-  /** Visual Marquee: the photo row behind the profile photo (static for now).
+  /** Visual Marquee: the photo row behind the profile photo.
       Decorative, so screen readers skip these photos (empty alt text). */
-  photos: ["about-photo-01", "about-photo-02", "about-photo-03", "about-photo-04", "about-photo-05", "about-photo-06"],
+  // Photos 1–5 loop endlessly. (Figma's photo 6 was a copy of photo 5 for its
+  // prototype loop; the code repeats the set itself, so it isn't used.)
+  photos: ["about-photo-01", "about-photo-02", "about-photo-03", "about-photo-04", "about-photo-05"],
 };
 
 export const workExperience = {
@@ -80,7 +89,7 @@ export type StackItemData = (typeof myStacks.columns)[number][number];
 
 /** About Section — Testimonial */
 export const testimonial = {
-  title: "A Word From a Former Manager",
+  title: "A Note From a Former Manager",
   description: "A perspective from someone I had the opportunity to work with.",
   quote:
     "If I had to describe working with Zahra in three words, I would say: committed, innovative, and precise. Zahra's contributions have changed our product in the best possible way. The comfort and smoothness that our users experience are thanks to Zahra.",

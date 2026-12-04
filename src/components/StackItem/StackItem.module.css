@@ -53,7 +53,11 @@
   color: var(--color-neutral-400);
 }
 
-/* State=Hovered: Neutral/850 fill, arrow turns up-right in Neutral/300 */
+/*
+ * State=Hovered: Neutral/850 fill; the arrow turns up-right (34.5°, as in
+ * Figma) in Neutral/300. In Figma's auto layout the turned arrow takes more
+ * room, which moves its centre 4.7px left; the translate matches that.
+ */
 @media (hover: hover) {
   .item:hover {
     background-color: var(--color-neutral-850);
@@ -61,6 +65,24 @@
 
   .item:hover .arrow {
     color: var(--color-neutral-300);
-    transform: rotate(-45deg);
+    transform: translateX(-4.7px) rotate(-34.53deg);
+  }
+}
+
+/* Figma: On hover → Change to Hovered, Smart Animate, Ease out, 300ms
+   (and back the same way when the pointer leaves). */
+@media (prefers-reduced-motion: no-preference) {
+  .item,
+  .arrow {
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  .item {
+    transition-property: background-color;
+  }
+
+  .arrow {
+    transition-property: color, transform;
   }
 }

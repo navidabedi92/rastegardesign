@@ -32,7 +32,8 @@
   --color-neutral-950: #0a0a0a;
   --color-neutral-1000: #000000;
   --color-brand-accent: #ffb63f;
-  --color-brand-80: #a36a0d;
+  --color-brand-300: #ffd38c;
+  --color-brand-600: #a36a0d;
   --color-cool-50: #eff5f9;
   --color-cool-100: #a7cce4;
   --color-cool-900: #0a1f2d;
@@ -197,7 +198,7 @@
     --home-about-heading-gap: var(--space-48);
     --home-about-label-gap: var(--space-16);
     --home-experience-heading-gap: var(--space-56);
-    --home-experience-list-gap: var(--space-84);
+    --home-experience-list-gap: var(--space-96);
     --case-study-hero-padding-top: var(--space-200);
     --case-study-hero-content-gap: var(--space-68);
     --case-study-overview-padding-top: var(--space-68);

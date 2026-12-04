@@ -5,7 +5,7 @@ import styles from "./TestimonialCard.module.css";
 export default function TestimonialCard() {
   const { quote, author } = testimonial;
   return (
-    <figure className={styles.card}>
+    <figure className={styles.card} data-reveal="">
       {/* Testimonial Container: quote icon + copy */}
       <div className={styles.quoteContainer}>
         <img src="/icons/quote.svg" alt="" width={40} height={40} className={styles.quoteIcon} />

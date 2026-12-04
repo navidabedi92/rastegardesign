@@ -2,6 +2,7 @@
  * Figma: Hero Section (Home) — mobile first, then tablet (≥834) and desktop (≥1440).
  * Fills the first screen (min-height: 100svh); Figma padding and gaps are kept as-is,
  * so on short screens the hero simply gets taller than the screen.
+ * Motion: entrance at the end of this file; decoration loops in HeroMotion.tsx.
  */
 
 .hero {
@@ -59,7 +60,10 @@
   display: none;
 }
 
-/* Big Square: 47×59 box, grey 20×20 square at (13.5, 19.5) */
+/*
+ * Big Square: 47×59 box. Resting state: grey 20×20 square at (13.5, 19.5).
+ * Glow, ring and the lit (Brand Accent) square are hidden until the loop shows them.
+ */
 .bigSquare {
   position: relative;
   display: block;
@@ -68,19 +72,63 @@
   height: 59px;
 }
 
-.bigSquareGrey {
+.bigSquareGrey,
+.ring,
+.litPosition {
   position: absolute;
   left: 13.5px;
   top: 19.5px;
   width: 20px;
   height: 20px;
   border-radius: 4.5px;
+}
+
+.bigSquareGrey {
   background-color: var(--color-neutral-100);
   opacity: 0.26;
 }
 
+/* Glow: 44×44, radius 10, layer blur 16 in Figma */
+.glow {
+  position: absolute;
+  left: 1.5px;
+  top: 7.5px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--color-brand-accent);
+  filter: blur(8px);
+  opacity: 0;
+}
+
+/* Ring: 1px inside stroke */
+.ring {
+  border: 1px solid var(--color-brand-accent);
+  opacity: 0;
+}
+
+/* Animation layers (x › y › rotate › scale), each the size of its square */
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.litSquare,
+.steppingSquare {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-brand-accent);
+  opacity: 0;
+}
+
+.litSquare {
+  border-radius: 4.5px;
+}
+
 /* Square Grid: 3.3px dots, Neutral/100 at 26% */
 .grid {
+  position: relative;
   display: grid;
   flex-shrink: 0;
   grid-template-columns: repeat(4, 3.3px);
@@ -97,6 +145,19 @@
 
 .cellDesktopOnly {
   display: none;
+}
+
+/* Stepping Square: centred on the bottom-left cell (tablet 6.31px, desktop 7.7px) */
+.steppingPosition {
+  position: absolute;
+  left: 5.04px;
+  top: 59.04px;
+  width: 6.31px;
+  height: 6.31px;
+}
+
+.steppingSquare {
+  border-radius: 1.64px;
 }
 
 /* ── Intro Container ──────────────────────────────────────── */
@@ -193,6 +254,17 @@
     display: block;
   }
 
+  .steppingPosition {
+    left: 6.15px;
+    top: 86.15px;
+    width: 7.7px;
+    height: 7.7px;
+  }
+
+  .steppingSquare {
+    border-radius: 2px;
+  }
+
   /* Intro: one row — Say Hello · copy (Fill, max 564) · Contact Button, space between */
   .intro {
     flex-direction: row;
@@ -218,5 +290,80 @@
   .avatar {
     right: 8px;
     top: calc(-13px - var(--home-hero-content-gap));
+  }
+}
+
+/* ── Entrance (MOTION.md › Hero – entrance) ───────────────────
+ * All sizes; reduced motion shows the final state. Short gaps, done in ~2.9s:
+ *   0s      navbar comes down (Navbar.module.css)
+ *   0.5s    heading line 1 comes down · 0.62s line 2
+ *   1.1s    decorations fade in where they are (tablet, desktop)
+ *   1.2s    the Intro Section rises into view as one unit, as in the reference
+ *           video (motion2.mp4): 24px, 0.9s, ease-in-out, fading in
+ *   2.1s    Avatar rises 20px (0.8s)
+ * When everything is in (2.9s) the Contact Button loop starts (--cb-loop-delay)
+ * and so do the decorations (HeroMotion reads the last entrance from
+ * [data-entrance-last]).
+ */
+.contactButton {
+  --cb-loop-delay: 0s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line {
+    animation: heroFromAbove 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
+  }
+
+  .lineTwo {
+    animation-delay: 0.62s;
+  }
+
+  .decorationEntrance {
+    animation: heroFadeIn 0.5s ease-out 1.1s backwards;
+  }
+
+  /* Intro Section enters as one unit (motion2.mp4) on every size. The Avatar
+     lives inside it but enters on its own afterwards, so the unit animation
+     goes on the Intro's other children (same timing = same look). */
+  .intro > :not(.avatar) {
+    animation: heroRise 0.9s cubic-bezier(0.37, 0, 0.63, 1) 1.2s backwards;
+  }
+
+  /* Avatar: once the Intro has landed (1.2s + 0.9s), rises 20px */
+  .avatar {
+    animation: heroRiseAvatar 0.8s cubic-bezier(0.37, 0, 0.63, 1) 2.1s backwards;
+  }
+
+  /* Loops (Contact Button light + particles, decorations) start once
+     everything has appeared: avatar ends at 2.9s */
+  .contactButton {
+    --cb-loop-delay: 2.9s;
+  }
+}
+
+@keyframes heroFromAbove {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes heroRiseAvatar {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
   }
 }

@@ -37,12 +37,139 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px var(--space-32);
-  /* Figma: stroke rgba(148,141,131,0.3), 3px inside */
+  /* Figma: 172×60, padding 18 / 32 with a 3px inside stroke (inside strokes don't
+     add to the size, so the border is taken off the padding) */
+  padding: 15px 29px;
   border: 3px solid rgb(148 141 131 / 0.3);
   border-radius: 16px;
   background-image: linear-gradient(180.2deg, var(--color-cool-50) 33.168%, var(--color-cool-100) 119.57%);
   font: var(--type-body-xlarge-tight-bold);
   color: var(--color-cool-900);
   white-space: nowrap;
+}
+
+/* ── Animated (hero) — Figma: Contact Button › State1 animation ─────────────
+ * Both run continuously, never stopping:
+ *   particles  24 tiny white stars in two waves (0–2.5s, 2.5–5s). Each starts hidden
+ *              behind the pill, moves out in two straight legs and fades from 1 to 0
+ *              over its whole move (ease-in-out), so it never stops or vanishes.
+ *   border     a blurred 2px light (~3% of the border, Figma's peak length) circles
+ *              the border at a constant speed, one lap every 2.5s, endlessly. Not
+ *              from Figma's timeline (which stops between laps): Zahra's request.
+ * Both start after --cb-loop-delay (set by the hero: once everything has entered);
+ * the light fades in softly as it starts.
+ * Paused while the hero is off screen ([data-motion-paused]); off for reduced motion.
+ */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Figma Star (5 points, inner radius 38%), white */
+.particle {
+  position: absolute;
+  background-color: #ffffff;
+  clip-path: polygon(50% 0%, 61.8% 38.2%, 100% 38.2%, 69.1% 61.8%, 80.9% 100%, 50% 76.4%, 19.1% 100%, 30.9% 61.8%, 0% 38.2%, 38.2% 38.2%);
+  translate: var(--x0) var(--y0);
+}
+
+.trail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  /* Figma: layer blur 6 */
+  filter: blur(3px);
+}
+
+.trail path {
+  fill: none;
+  stroke: #fcfeff;
+  stroke-width: 2;
+  stroke-dasharray: 0 1; /* hidden unless motion is on */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .particle {
+    animation:
+      particleMove 5s linear var(--cb-loop-delay, 0s) infinite backwards,
+      particleFade 5s linear var(--cb-loop-delay, 0s) infinite backwards;
+  }
+
+  .lateMiddle {
+    animation-name: particleMoveLate, particleFade;
+  }
+
+  /* Wave 2 is wave 1 half a loop later (before that it waits behind the pill) */
+  .waveTwo {
+    animation-delay: calc(var(--cb-loop-delay, 0s) + 2.5s);
+  }
+
+  .trail .trailOrbit {
+    /* one light, the rest of the lap empty (pathLength = 1) */
+    stroke-dasharray: 0.03 0.97;
+    animation:
+      trailOrbit 2.5s linear var(--cb-loop-delay, 0s) infinite,
+      trailAppear 0.6s ease-out var(--cb-loop-delay, 0s) backwards;
+  }
+
+  :global([data-motion-paused]) .animated .particle,
+  :global([data-motion-paused]) .animated .trail path {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes particleMove {
+  0% {
+    translate: var(--x0) var(--y0);
+  }
+  25% {
+    translate: var(--x1) var(--y1);
+  }
+  50%,
+  100% {
+    translate: var(--x2) var(--y2);
+  }
+}
+
+@keyframes particleMoveLate {
+  0% {
+    translate: var(--x0) var(--y0);
+  }
+  37.5% {
+    translate: var(--x1) var(--y1);
+  }
+  50%,
+  100% {
+    translate: var(--x2) var(--y2);
+  }
+}
+
+@keyframes particleFade {
+  0% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The border path is closed, so offset 0 → -1 is a seamless lap */
+@keyframes trailOrbit {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes trailAppear {
+  from {
+    opacity: 0;
+  }
 }

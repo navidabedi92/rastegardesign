@@ -9,6 +9,14 @@
   overflow: clip;
 }
 
+/* Title + cards: one block for the entrance (same column layout) */
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
 /*
  * "Recent Works": behind the first card. Figma uses a negative gap between the
  * title and the cards (−16 / −28 / −40), so the card overlaps the title.
@@ -44,4 +52,46 @@
     margin-bottom: -40px;
     font: var(--type-heading-h1-tight-bold);
   }
+}
+
+/* ── Stacked cards on scroll (WorkStack.tsx) ─────────────────
+ * Tablet and desktop only, off with reduced motion.
+ * Each card holds at --stack-top (sticky). After a short hold (the extra gap)
+ * the next card slides up over it, and as it comes (--stack-p 0 → 1) the
+ * outgoing card recedes into the distance: leans 10° clockwise, shrinks to 40%
+ * and dims, ending fully hidden behind the new card. Later cards sit on top
+ * (document order); the card's upward shadow (Figma) falls on the one behind.
+ * The last card simply scrolls on.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @container page (min-width: 834px) {
+    .cards {
+      gap: calc(var(--home-work-projects-gap) + 25svh);
+    }
+
+    .slot {
+      position: sticky;
+      top: var(--stack-top, var(--navbar-height));
+    }
+
+    .layer {
+      transform: rotate(calc(var(--stack-p, 0) * 10deg)) scale(calc(1 - var(--stack-p, 0) * 0.6));
+      filter: brightness(calc(1 - var(--stack-p, 0) * 0.5));
+      will-change: transform;
+    }
+  }
+}
+
+/* While the navbar is scrolling the page to a section (Navbar.tsx sets
+   [data-nav-scrolling] when the cards are off screen), the stack lies flat: no
+   pinning, no recede. Otherwise the first card would stay pinned on the way up
+   to #work and then slide down once the scroll had seemingly arrived. */
+:global(:root[data-nav-scrolling]) .slot {
+  position: relative;
+  top: auto;
+}
+
+:global(:root[data-nav-scrolling]) .layer {
+  transform: none;
+  filter: none;
 }

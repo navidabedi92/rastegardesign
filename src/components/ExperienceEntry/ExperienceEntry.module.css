@@ -11,6 +11,12 @@
   gap: 28px;
 }
 
+/* Period + role wrapper: layout-transparent on mobile and tablet (the entry's
+   column lays them out with its own gap); a pinned row on desktop. */
+.meta {
+  display: contents;
+}
+
 /* Period: Hug. Figma fill is a linear gradient (not a colour style): #666 at the
    left edge → white at 87.7% of the text box, across the box's width. */
 .period {
@@ -93,5 +99,18 @@
   .description {
     flex: 1 1 0;
     min-width: 0;
+  }
+
+  /* Sticky column: while the description scrolls past, period and role stay
+     pinned just under the navbar, inside their own entry, and move on
+     together when the entry ends (the article is their sticky boundary).
+     Same row and gap as before, now inside one box. */
+  .meta {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-40));
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-start;
+    gap: var(--space-24);
   }
 }

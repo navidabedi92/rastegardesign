@@ -22,6 +22,12 @@ export type Project = {
     imageAlt: string;
     /** Blurred card background: /images/<background>.webp (one file for all sizes) */
     background: string;
+    /**
+     * Mobile only: an extra colour fill laid over the background image (under the
+     * dark noise layer), any CSS colour. Figma adds one where the stretched image
+     * would otherwise melt into the page background at the card's bottom edge.
+     */
+    mobileFill?: string;
   };
 };
 
@@ -70,6 +76,9 @@ export const projects: Project[] = [
       image: "barqarar-card",
       imageAlt: "Barqarar calling app screens on two phones",
       background: "barqarar-card-bg",
+      // Figma (mobile card): #707682 at 15% over the image, so the card's bottom
+      // edge stays visible against the page
+      mobileFill: "rgb(112 118 130 / 0.15)",
     },
   },
 ];
