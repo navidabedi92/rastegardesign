@@ -1,0 +1,45 @@
+/* Figma: Button (2377:7160) — Hug × Hug, radius 100, label centred, white,
+   underlined (from the font). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  background-color: var(--color-neutral-800);
+  color: var(--color-neutral-0);
+  white-space: nowrap;
+}
+
+.label {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+}
+
+/* Hovered (Figma State=Hovered). Only with a real pointer, so it doesn't
+   stick after a tap. */
+@media (hover: hover) {
+  .button:hover {
+    background-color: var(--color-neutral-700);
+  }
+}
+
+/* Type=Small */
+.small,
+.responsive {
+  padding: 4px 68px 12px; /* Figma: raw values, no tokens */
+  font: var(--type-heading-h7-bold-lh120);
+}
+
+/* Type=Large */
+.large {
+  padding: var(--space-8) 68px 20px; /* Figma: 68 / 20 raw, no tokens */
+  font: var(--type-heading-h4-tight-bold);
+}
+
+@container page (min-width: 834px) {
+  .responsive {
+    padding: var(--space-8) 68px 20px;
+    font: var(--type-heading-h4-tight-bold);
+  }
+}

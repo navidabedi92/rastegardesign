@@ -99,6 +99,78 @@
     "width": 600,
     "height": 832
   },
+  "/images/components/moneyx-cs-dashboards-after-desktop.webp": {
+    "width": 2064,
+    "height": 1468
+  },
+  "/images/components/moneyx-cs-dashboards-after-mobile.webp": {
+    "width": 636,
+    "height": 452
+  },
+  "/images/components/moneyx-cs-dashboards-after-tablet.webp": {
+    "width": 1396,
+    "height": 992
+  },
+  "/images/components/moneyx-cs-dashboards-before-desktop.webp": {
+    "width": 2064,
+    "height": 3416
+  },
+  "/images/components/moneyx-cs-dashboards-before-mobile.webp": {
+    "width": 636,
+    "height": 1052
+  },
+  "/images/components/moneyx-cs-dashboards-before-tablet.webp": {
+    "width": 1396,
+    "height": 2310
+  },
+  "/images/components/moneyx-cs-forms-after-desktop.webp": {
+    "width": 2064,
+    "height": 1468
+  },
+  "/images/components/moneyx-cs-forms-after-mobile.webp": {
+    "width": 636,
+    "height": 452
+  },
+  "/images/components/moneyx-cs-forms-after-tablet.webp": {
+    "width": 1396,
+    "height": 992
+  },
+  "/images/components/moneyx-cs-forms-before-desktop.webp": {
+    "width": 2064,
+    "height": 1762
+  },
+  "/images/components/moneyx-cs-forms-before-mobile.webp": {
+    "width": 636,
+    "height": 542
+  },
+  "/images/components/moneyx-cs-forms-before-tablet.webp": {
+    "width": 1396,
+    "height": 1188
+  },
+  "/images/components/moneyx-cs-tables-after-desktop.webp": {
+    "width": 2064,
+    "height": 1468
+  },
+  "/images/components/moneyx-cs-tables-after-mobile.webp": {
+    "width": 636,
+    "height": 452
+  },
+  "/images/components/moneyx-cs-tables-after-tablet.webp": {
+    "width": 1396,
+    "height": 992
+  },
+  "/images/components/moneyx-cs-tables-before-desktop.webp": {
+    "width": 2064,
+    "height": 2724
+  },
+  "/images/components/moneyx-cs-tables-before-mobile.webp": {
+    "width": 636,
+    "height": 840
+  },
+  "/images/components/moneyx-cs-tables-before-tablet.webp": {
+    "width": 1396,
+    "height": 1842
+  },
   "/images/footer-ui-01-desktop.webp": {
     "width": 886,
     "height": 988
@@ -215,6 +287,54 @@
     "width": 600,
     "height": 832
   },
+  "/images/moneyx-cs-currency-exchange-desktop.webp": {
+    "width": 2208,
+    "height": 1570
+  },
+  "/images/moneyx-cs-currency-exchange-mobile.webp": {
+    "width": 684,
+    "height": 486
+  },
+  "/images/moneyx-cs-currency-exchange-tablet.webp": {
+    "width": 1508,
+    "height": 1072
+  },
+  "/images/moneyx-cs-design-system-desktop.webp": {
+    "width": 2400,
+    "height": 1400
+  },
+  "/images/moneyx-cs-design-system-mobile.webp": {
+    "width": 684,
+    "height": 398
+  },
+  "/images/moneyx-cs-design-system-tablet.webp": {
+    "width": 1508,
+    "height": 880
+  },
+  "/images/moneyx-cs-hero-desktop.webp": {
+    "width": 2400,
+    "height": 1168
+  },
+  "/images/moneyx-cs-hero-mobile.webp": {
+    "width": 684,
+    "height": 712
+  },
+  "/images/moneyx-cs-hero-tablet.webp": {
+    "width": 1508,
+    "height": 880
+  },
+  "/images/moneyx-cs-solution-desktop.webp": {
+    "width": 2208,
+    "height": 1422
+  },
+  "/images/moneyx-cs-solution-mobile.webp": {
+    "width": 684,
+    "height": 441
+  },
+  "/images/moneyx-cs-solution-tablet.webp": {
+    "width": 1508,
+    "height": 972
+  },
   "/images/profile-photo-desktop.webp": {
     "width": 768,
     "height": 1054
@@ -226,9 +346,5 @@
   "/images/profile-photo-tablet.webp": {
     "width": 536,
     "height": 672
-  },
-  "/images/testimonial-avatar.webp": {
-    "width": 100,
-    "height": 100
   }
 }

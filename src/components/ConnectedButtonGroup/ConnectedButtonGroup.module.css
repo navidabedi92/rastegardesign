@@ -1,0 +1,43 @@
+/* Figma: Connected Button Group (2069:2606) — row, gap 2, Hug */
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px; /* Figma: raw 2, no token */
+  flex: 0 0 auto;
+}
+
+/* Segment: Fixed 65 × Hug, padding 6 12, Body Small/Tight-Medium */
+.segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  padding: 6px var(--space-12); /* Figma: raw 6 */
+  border-radius: 100px;
+  background-color: var(--color-neutral-700);
+  font: var(--type-body-small-tight-medium);
+  color: var(--color-neutral-200);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Not selected: the corners facing the other segment are 4 */
+.first:not(.selected) {
+  border-radius: 100px 4px 4px 100px;
+}
+
+.second:not(.selected) {
+  border-radius: 4px 100px 100px 4px;
+}
+
+/* Selected: a white pill, Neutral/950 text */
+.selected {
+  background-color: var(--color-neutral-0);
+  color: var(--color-neutral-950);
+  cursor: default;
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--color-neutral-0);
+  outline-offset: 2px;
+}

@@ -1,0 +1,162 @@
+/*
+ * Figma: Case Study Hero Section (Desktop 2487:2835 · Tablet 2497:5382 · Mobile 2497:5776)
+ * Section: padding-top 172 / 200 / 200, page margins, no bottom padding.
+ * Hero Container: column, centred, Fill up to max 342 / 754 / 1200 (.container),
+ * gap 48 / 48 / 68.
+ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--case-study-hero-padding-top) var(--page-margin) 0;
+  overflow-x: clip;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--case-study-hero-content-gap);
+}
+
+/* Heading Container: column, gap 12, Fill */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  color: var(--color-neutral-0);
+}
+
+/* Label: the project name in capitals (Figma "MONEYX").
+   Body Medium/Bold (mobile) · Body Large/Bold (tablet) · Body XLarge/Tight-Bold (desktop) */
+.label {
+  font: var(--type-body-medium-bold);
+  text-transform: uppercase;
+}
+
+/* Title: H8 Bold (mobile) · H6 Tight-Bold (tablet) · H5 Tight-Bold (desktop) */
+.title {
+  font: var(--type-heading-h8-bold);
+  overflow-wrap: break-word;
+  /* Avoids a one-word last line. On desktop the second line measures 1199.8 of
+     1200px in Chrome, so without this "Simpler" stays up and "Workflows" sits
+     alone; Figma breaks after "Faster,". Browsers without support wrap normally. */
+  text-wrap: pretty;
+}
+
+/* Hero image: Fill × 356 / 440 / 584, radius 24 / 28 / 28, cover */
+.image {
+  width: 100%;
+  height: 356px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.imageImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── Disciplines Marquee ──────────────────────────────────────
+ * Figma: a row of Tag2 (205×48), gap 56, in a frame of FIXED width —
+ * 390 (mobile) · 770 (tablet) · 1272 (desktop) — centred under the image, so it
+ * reaches 24 / 8 / 36px past the container on each side. The row starts at the
+ * frame's left edge ("Workflow Redesign" first) and is clipped at the frame's
+ * edges (Figma: clip content on, every size). The width stays fixed on wider
+ * screens, so it is always a centred strip.
+ * Motion (MOTION.md › Disciplines Marquee): drifts left, linear, endlessly —
+ * one loop = one set of tags (Moneyx: 6 × (205 + 56) = 1566px) in 21.06s (Figma:
+ * 1487px in 20s, ~74.35px/s), so it is seamless. The tags fade out at the left
+ * edge and in at the right edge over --marquee-fade (placeholder until the
+ * real distance is decided). Pauses while hovered, so the tags can be read.
+ * Reduced motion: still.
+ */
+.marquee {
+  --marquee-fade: 64px; /* PLACEHOLDER: distance from each edge where the fade starts */
+  flex: 0 0 auto;
+  width: 390px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--marquee-fade),
+    #000 calc(100% - var(--marquee-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--marquee-fade),
+    #000 calc(100% - var(--marquee-fade)),
+    transparent 100%
+  );
+}
+
+.track {
+  --tag-step: calc(205px + var(--space-56));
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    animation: disciplinesDrift 21.06s linear infinite;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes disciplinesDrift {
+  to {
+    transform: translateX(calc(-1 * var(--tag-count) * var(--tag-step)));
+  }
+}
+
+/* Tag2 (components/Tag2): 56 apart */
+.tag {
+  margin-right: var(--space-56);
+}
+
+/* ── Tablet (834–1439) ─────────────────────────────────────── */
+@container page (min-width: 834px) {
+  .label {
+    font: var(--type-body-large-bold);
+  }
+
+  .title {
+    font: var(--type-heading-h6-tight-bold);
+  }
+
+  .image {
+    height: 440px;
+    border-radius: 28px;
+  }
+
+  .marquee {
+    width: 770px;
+  }
+}
+
+/* ── Desktop (≥ 1440) ──────────────────────────────────────── */
+@container page (min-width: 1440px) {
+  .label {
+    font: var(--type-body-xlarge-tight-bold);
+  }
+
+  .title {
+    font: var(--type-heading-h5-tight-bold);
+  }
+
+  .image {
+    height: 584px;
+  }
+
+  .marquee {
+    width: 1272px;
+  }
+}

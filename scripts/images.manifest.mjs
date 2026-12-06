@@ -61,7 +61,36 @@ export const images = [
   // ── Home · About Section (Testimonial) ───────────────────
   // Author photo: 50×50 circle at every size. Only the -desktop file exists in Assets,
   // and the same image is used for all sizes, so one 100px file.
-  { src: "images/testimonial-avatar-desktop.png", out: "images/testimonial-avatar.webp", width: 100 },
+  // Testimonial avatar: off for now (permission not confirmed). To bring it back:
+  // { src: "images/testimonial-avatar-desktop.png", out: "images/testimonial-avatar.webp", width: 100 },
+
+  // ── Case study · Moneyx ───────────────────────────────────
+  // Hero image: 1200×584 (desktop) / 754×440 (tablet) / 342×356 (mobile), radius 28
+  ...responsive("moneyx-cs-hero", { desktop: 1200, tablet: 754, mobile: 342 }),
+  // Solution: intro image 1104 (desktop) / 754 (tablet) / 342 (mobile)
+  ...responsive("moneyx-cs-solution", { desktop: 1104, tablet: 754, mobile: 342 }),
+  // Solution → Forms: currency exchange screen, same widths. In Assets the file is
+  // named moneyx-cs-forms-after-*.png; the Figma layer (and the WebP) is
+  // moneyx-cs-currency-exchange-*.
+  ...[
+    ["desktop", 1104],
+    ["tablet", 754],
+    ["mobile", 342],
+  ].map(([size, displayWidth]) => ({
+    src: `images/moneyx-cs-forms-after-${size}.png`,
+    out: `images/moneyx-cs-currency-exchange-${size}.webp`,
+    displayWidth,
+  })),
+  // Solution → Design System: 1200 (desktop) / 754 (tablet) / 342 (mobile)
+  ...responsive("moneyx-cs-design-system", { desktop: 1200, tablet: 754, mobile: 342 }),
+  // Before / After comparisons (Forms, Tables, Dashboard): the image fills the
+  // window width — 1032 (desktop) / 698 (tablet) / 318 (mobile). Before images
+  // are taller and scroll inside the window; After images fit it exactly.
+  ...["forms", "tables", "dashboards"].flatMap((n) =>
+    ["before", "after"].flatMap((state) =>
+      responsive(`moneyx-cs-${n}-${state}`, { desktop: 1032, tablet: 698, mobile: 318 }, { dir: "components" }),
+    ),
+  ),
 
   // ── Footer · Animated Background (both pages) ─────────────
   // Column width in Figma: 443 (desktop) / 256.57 (tablet) / 116.38 (mobile)

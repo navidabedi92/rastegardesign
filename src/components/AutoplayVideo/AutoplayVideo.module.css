@@ -1,0 +1,83 @@
+/*
+ * Silent autoplay video with a small pause / play button (not in Figma yet —
+ * a quiet placeholder style): a circle, bottom right — 28px, 8px in (mobile) /
+ * 36px, 12px in (tablet, desktop); Neutral/1000 at 55% with a light blur, white
+ * icon. Hidden while the video plays; it shows on hover over the video, on
+ * keyboard focus, while the video is paused, and briefly after a tap
+ * (.showToggle, AutoplayVideo.tsx).
+ */
+.wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.toggle {
+  position: absolute;
+  right: var(--space-8);
+  bottom: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--color-neutral-0);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.video {
+  cursor: pointer;
+}
+
+.showToggle .toggle {
+  opacity: 1;
+}
+
+.toggle svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+@container page (min-width: 834px) {
+  .toggle {
+    right: var(--space-12);
+    bottom: var(--space-12);
+    width: 36px;
+    height: 36px;
+  }
+
+  .toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.toggle:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--color-neutral-0);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .wrapper:hover .toggle {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle {
+    transition: opacity 300ms cubic-bezier(0, 0, 0.58, 1);
+  }
+}

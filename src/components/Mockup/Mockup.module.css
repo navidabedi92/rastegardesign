@@ -1,0 +1,69 @@
+/*
+ * Figma: Monyex Mockup — Size=Small (mobile) · Medium (tablet) · Large (desktop)
+ * Frame: 342×252 / 754×552 / 1104×808 (width fills a narrower column),
+ *   Neutral/900, radius 20 / 32 / 44.
+ *   Stroke (inside): 2 / 3 / 3, a linear gradient from Neutral/300 (#bdbdc1,
+ *   top right) to #59595b (bottom left) — Figma's gradient transform gives
+ *   234° (stops 1.2% → 105%) at all three sizes.
+ * Screen (Visual Container): 16 / 28 / 40 in from the outer edge (border
+ *   included), 220 / 496 / 728 tall, radius 8 / 16 / 24, clipped.
+ */
+.mockup {
+  --mockup-border: 2px;
+  width: 100%;
+  max-width: 342px;
+  padding: calc(16px - var(--mockup-border));
+  border: var(--mockup-border) solid transparent;
+  border-radius: 20px;
+  /* Gradient stroke: the fill on the padding box, the gradient under the border */
+  background:
+    linear-gradient(var(--color-neutral-900), var(--color-neutral-900)) padding-box,
+    linear-gradient(234deg, var(--color-neutral-300) 1.2%, #59595b 105%) border-box; /* #59595b: Figma raw stop */
+}
+
+.screen {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* The slot content (img, video, picture, or a wrapper) covers the screen */
+.screen > :is(img, video, div),
+.screen > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.screen > picture {
+  display: contents;
+}
+
+@container page (min-width: 834px) {
+  .mockup {
+    --mockup-border: 3px;
+    max-width: 754px;
+    padding: calc(28px - var(--mockup-border));
+    border-radius: 32px;
+  }
+
+  .screen {
+    height: 496px;
+    border-radius: 16px;
+  }
+}
+
+@container page (min-width: 1440px) {
+  .mockup {
+    max-width: 1104px;
+    padding: calc(40px - var(--mockup-border));
+    border-radius: 44px;
+  }
+
+  .screen {
+    height: 728px;
+    border-radius: 24px;
+  }
+}

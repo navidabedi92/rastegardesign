@@ -1,0 +1,62 @@
+/*
+ * A group of case study items (Figma: Solutions Intro, Forms Solution Section, …,
+ * Cross-Team Collaboration Container, …): column, centred, gap 64 / 80 / 120
+ * (case-study/group-gap).
+ * Items: narrative rows and "full" images fill (1200 on desktop); comparisons,
+ *   the video mockup and "wide" images are 1104 on desktop, centred; a
+ *   "rounded" video is `--desktop-width` on desktop. On tablet / mobile
+ *   everything fills (754 / 342).
+ */
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--case-study-group-gap);
+  width: 100%;
+}
+
+.full,
+.wide,
+.custom {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Images (corners are part of the image files) */
+.full > picture,
+.wide > picture {
+  display: block;
+  width: 100%;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* A video on its own (Figma: Moneyx Collaboration Motion): Fill × 242 (mobile),
+   754 × 534 (tablet), 1110 × 786 (desktop) — the video's own shape — radius
+   20 / 28 / 28, clipped. (In the mockup the video fills the screen exactly.) */
+.roundedVideo {
+  width: 100%;
+  aspect-ratio: 2218 / 1572;
+  border-radius: 20px;
+}
+
+@container page (min-width: 834px) {
+  .roundedVideo {
+    border-radius: 28px;
+  }
+}
+
+@container page (min-width: 1440px) {
+  .wide {
+    max-width: 1104px;
+  }
+
+  .custom {
+    max-width: var(--desktop-width);
+  }
+}

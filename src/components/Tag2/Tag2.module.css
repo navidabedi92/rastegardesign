@@ -1,0 +1,25 @@
+/* Figma: Tag2 (1664:3841) — 205×48. Background Layer: 201×44 at (4,4),
+   Neutral/900, radius 6. Tag on top at (0,0). */
+.tag2 {
+  position: relative;
+  flex: 0 0 auto;
+  width: 205px;
+  height: 48px;
+}
+
+.tag2::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 201px;
+  height: 44px;
+  border-radius: 6px;
+  background-color: var(--color-neutral-900);
+}
+
+.front {
+  position: absolute;
+  top: 0;
+  left: 0;
+}

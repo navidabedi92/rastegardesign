@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
+import PageTransition from "@/components/PageTransition/PageTransition";
 import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import { site } from "@/content/site";
 import "@/styles/globals.css";
@@ -52,6 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           {/* Gentle entrances on scroll ([data-reveal]), on every page */}
           <RevealOnScroll />
+          {/* Exit when leaving Home for another page (navbar up, content fades) */}
+          <PageTransition />
         </div>
       </body>
     </html>

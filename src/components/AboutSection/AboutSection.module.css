@@ -195,10 +195,11 @@
   gap: var(--home-about-label-gap);
 }
 
-/* Titles and descriptions: Fill, with Figma's min widths */
+/* Titles and descriptions: Fill, with Figma's min widths.
+   Title: H7 Bold-LH120 at every size (mobile changed from H10 Bold, 5 Dec). */
 .blockTitle {
   min-width: 280px;
-  font: var(--type-heading-h10-bold);
+  font: var(--type-heading-h7-bold-lh120);
   color: var(--color-neutral-0);
 }
 
@@ -276,10 +277,6 @@
 
   .label {
     font: var(--type-body-small-semibold);
-  }
-
-  .blockTitle {
-    font: var(--type-heading-h7-bold-lh120);
   }
 
   /* Tablet: no wrap, no min widths on the columns and texts */

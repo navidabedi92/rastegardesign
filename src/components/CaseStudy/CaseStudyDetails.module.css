@@ -1,0 +1,57 @@
+/*
+ * Figma: Overview Section (Desktop 2487:2854) · Project Details Section
+ * (Tablet 2497:5401 · Mobile 2497:5795)
+ * Section: padding-top 68 (all sizes), page margins, no bottom padding.
+ * Facts container: Fill up to max 342 / 754 / 1200 (.container).
+ *   Mobile:  a column, gap 48, each fact Fill.
+ *   Tablet:  a row, space-between, facts fixed 220 · 220 · 168 · 100.
+ *   Desktop: a row, space-between, every fact fixed 220 (min 220).
+ */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--case-study-overview-padding-top) var(--page-margin) 0;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-study-hero-content-gap);
+}
+
+/* Website / Project fact (components/ProjectFact): its width per size below.
+   `.facts > .fact` so these win over the component's own rules. */
+
+/* ── Tablet (834–1439px) ──────────────────────────────────── */
+@container page (min-width: 834px) {
+  .facts {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .facts > .fact {
+    flex: 0 0 auto;
+    width: 220px;
+  }
+
+  .facts > .fact:nth-child(3) {
+    width: 168px;
+  }
+
+  .facts > .fact:nth-child(4) {
+    width: 100px;
+  }
+}
+
+/* ── Desktop (≥ 1440px) ───────────────────────────────────── */
+@container page (min-width: 1440px) {
+  .facts > .fact,
+  .facts > .fact:nth-child(3),
+  .facts > .fact:nth-child(4) {
+    width: 220px;
+    min-width: 220px;
+  }
+}

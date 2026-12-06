@@ -1,0 +1,100 @@
+/*
+ * Figma: Website / Narrative row (component set 1626:538)
+ *   Mobile (Layout=Stacked02): heading over body, gap 28, Fill.
+ *     Heading H8 Bold (as in the component) · body Body Large/Medium.
+ *   Tablet (Layout=Stacked01): heading over body, gap 28, Fill.
+ *     Heading H7 Bold · body Inter Medium 20 / 160%.
+ *   Desktop (Layout=Wide): side by side — heading 440 (min 440), gap 132, body 628;
+ *     the heading is sticky while the body scrolls (MOTION.md › Narrative row).
+ * Body slot: a column, gap 46 — the rich text, then any extra content.
+ * Heading Neutral/0, body Neutral/300; both wrap "pretty" as in Figma.
+ */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 28px; /* Figma: raw 28, no token */
+  width: 100%;
+}
+
+.heading {
+  font: var(--type-heading-h8-bold);
+  color: var(--color-neutral-0);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* Body slot */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 46px; /* Figma: raw 46, no token */
+  min-width: 0;
+}
+
+/* Content / Rich narrative: blocks a blank line apart (one line of body
+   text), as in Figma; a list follows the paragraph that introduces it directly. */
+.richText {
+  font: var(--type-body-large-medium);
+  color: var(--color-neutral-300);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.richText > * + * {
+  margin-top: 1lh;
+}
+
+.richText > p + .list {
+  margin-top: 0;
+}
+
+/* Title of a titled paragraph: Body Large/Bold (mobile) · Body XLarge/Bold
+   (tablet, desktop) — the body size in Bold, line height 140% — Neutral/200 */
+.blockTitle {
+  font: var(--type-body-large-bold);
+  color: var(--color-neutral-200);
+}
+
+/* Bullets: discs outside the text, text indented 1.5em (27 / 30px) */
+.list {
+  padding-left: 1.5em;
+  list-style: disc;
+}
+
+/* ── Tablet (834–1439px) ──────────────────────────────────── */
+@container page (min-width: 834px) {
+  .heading {
+    font: var(--type-heading-h7-bold);
+  }
+
+  .richText {
+    font: var(--type-body-xlarge-medium);
+  }
+
+  .blockTitle {
+    font: var(--type-body-xlarge-bold);
+  }
+}
+
+/* ── Desktop (≥ 1440px) ───────────────────────────────────── */
+@container page (min-width: 1440px) {
+  .row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 132px; /* Figma: raw 132, no token */
+  }
+
+  /* Sticky heading (as Experience Entry): while the text scrolls past, the
+     heading stays just under the navbar, and moves on when its row ends (the
+     row is its sticky boundary). */
+  .heading {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-40));
+    flex: 0 0 440px;
+    min-width: 440px;
+  }
+
+  .body {
+    flex: 0 0 628px;
+  }
+}

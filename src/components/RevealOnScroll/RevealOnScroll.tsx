@@ -13,13 +13,16 @@ import { usePathname } from "next/navigation";
  * while fading in, like the reference video (motion2.mp4).
  *
  * Elements that come into view together enter one after another, 80ms apart
- * (top to bottom, then left to right, then page order), up to 480ms.
+ * (top to bottom, then left to right, then page order), up to 480ms after the first.
  * [data-reveal-step="300"]: this element waits 300ms after the previous one
  * instead (only when they enter together; alone it starts at once).
+ * [data-reveal-start="500"]: when this element is the first of its batch, it
+ * starts 500ms late (the case study hero, which follows the navbar entrance).
  * [data-reveal-group="name"]: elements with the same group enter as one unit:
  * all at once, as soon as any of them comes into view.
  * Anything already above the screen (e.g. arriving via #about) is shown at once,
- * without an animation. Each element enters once per visit of the page.
+ * without an animation. Each element enters once per visit of the page; on a
+ * page change the footer (shared by all pages) is reset so it enters again.
  */
 const STAGGER_MS = 80;
 const MAX_DELAY_MS = 480;
@@ -36,6 +39,7 @@ function byPosition(a: HTMLElement, b: HTMLElement): number {
 
 function show(elements: HTMLElement[], animate: boolean) {
   let delay = -1; // ms of the previous element in this batch
+  let base = 0; // ms of the first one ([data-reveal-start])
   const groupDelay = new Map<string, number>();
   elements.sort(byPosition).forEach((el) => {
     // Not hidden at this size (e.g. [data-reveal="mobile"] on desktop): nothing
@@ -50,7 +54,10 @@ function show(elements: HTMLElement[], animate: boolean) {
       if (group && groupDelay.has(group)) ms = groupDelay.get(group)!;
       else {
         const step = Number(el.dataset.revealStep ?? STAGGER_MS);
-        ms = delay < 0 ? 0 : Math.min(delay + step, MAX_DELAY_MS);
+        if (delay < 0) {
+          base = Number(el.dataset.revealStart ?? 0);
+          ms = base;
+        } else ms = Math.min(delay + step, base + MAX_DELAY_MS);
         delay = ms;
         if (group) groupDelay.set(group, ms);
       }
@@ -66,6 +73,13 @@ export default function RevealOnScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // New page: parts shared by all pages (the footer) enter again too
+    document.querySelectorAll<HTMLElement>("[data-reveal][data-revealed]").forEach((el) => {
+      el.removeAttribute("data-revealed");
+      el.style.removeProperty("transition");
+      el.style.removeProperty("--reveal-delay");
+    });
+
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])"));
     if (!elements.length) return;
     if (!("IntersectionObserver" in window)) {

@@ -65,6 +65,7 @@
   --type-body-xlarge-medium: 500 20px/1.6 var(--font-family-inter);
   --type-body-xlarge-medium-lh140: 500 20px/1.4 var(--font-family-inter);
   --type-body-large-bold: 700 18px/1.4 var(--font-family-inter);
+  --type-body-large-semibold: 600 18px/1.4 var(--font-family-inter);
   --type-body-large-tight-medium: 500 18px/1.6 var(--font-family-inter-tight);
   --type-body-large-medium: 500 18px/1.6 var(--font-family-inter);
   --type-body-large-medium-lh140: 500 18px/1.4 var(--font-family-inter);
@@ -73,6 +74,7 @@
   --type-body-medium-medium: 500 16px/1.6 var(--font-family-inter);
   --type-body-medium-bold: 700 16px/1.4 var(--font-family-inter);
   --type-body-medium-semibold: 600 16px/1.4 var(--font-family-inter);
+  --type-body-small-bold: 700 14px/1.4 var(--font-family-inter);
   --type-body-small-semibold: 600 14px/1.4 var(--font-family-inter);
   --type-body-small-medium: 500 14px/1.4 var(--font-family-inter);
   --type-body-small-tight-medium: 500 14px/1.4 var(--font-family-inter-tight);
@@ -130,8 +132,9 @@
   --case-study-hero-content-gap: var(--space-48);
   --case-study-overview-padding-top: var(--space-68);
   --case-study-overview-gap: var(--space-68);
-  --case-study-section-content-gap: var(--space-120);
+  --case-study-section-content-gap: var(--space-96);
   --case-study-group-gap: var(--space-64);
+  --case-study-padding-top: var(--space-96);
 
   /* Container max widths (BRIEF §3) */
   --container-max: 342px;
@@ -170,6 +173,7 @@
     --case-study-overview-gap: var(--space-68);
     --case-study-section-content-gap: var(--space-120);
     --case-study-group-gap: var(--space-80);
+    --case-study-padding-top: var(--space-120);
 
     --container-max: 754px;
     --container-max-wide: 802px;
@@ -203,8 +207,9 @@
     --case-study-hero-content-gap: var(--space-68);
     --case-study-overview-padding-top: var(--space-68);
     --case-study-overview-gap: var(--space-120);
-    --case-study-section-content-gap: var(--space-120);
+    --case-study-section-content-gap: var(--space-160);
     --case-study-group-gap: var(--space-120);
+    --case-study-padding-top: var(--space-160);
 
     --container-max: 1200px;
     --container-max-wide: 1600px;

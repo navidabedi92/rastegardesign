@@ -1,0 +1,38 @@
+/*
+ * Figma: Website / Project fact (1626:641) — column, gap 12.
+ * Its width is set where it's used (220 in the component, min 220).
+ * Title: Body Large/Bold, Neutral/0, capitals, one line.
+ * Content (slot): column, gap 8 between its parts; text Body Large/Tight-Medium, Neutral/300, wraps
+ * "pretty" (no single word left alone on a last line).
+ */
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.title {
+  font: var(--type-body-large-bold);
+  color: var(--color-neutral-0);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font: var(--type-body-large-tight-medium);
+  color: var(--color-neutral-300);
+  overflow-wrap: break-word;
+}
+
+.text,
+.line {
+  display: block;
+}
+
+.line {
+  text-wrap: pretty;
+}

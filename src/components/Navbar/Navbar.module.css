@@ -102,11 +102,11 @@
 }
 
 .labelClose,
-.isOpen .labelMenu {
+.isExpanded .labelMenu {
   opacity: 0;
 }
 
-.isOpen .labelClose {
+.isExpanded .labelClose {
   opacity: 1;
 }
 
@@ -132,16 +132,17 @@
   transform-origin: 4px 18px;
 }
 
-.isOpen .lineTop {
+.isExpanded .lineTop {
   transform: rotate(48.39deg);
 }
 
-.isOpen .lineBottom {
+.isExpanded .lineBottom {
   transform: rotate(-44.85deg);
 }
 
 /* Figma Smart Animate, Ease out: opening 100ms (Closed → Open), closing 300ms
-   (Open → Closed). The duration on the state being entered applies. */
+   (Open → Closed). The duration on the state being entered applies. On closing
+   the trigger turns back at once, while the items are still folding away. */
 @media (prefers-reduced-motion: no-preference) {
   .labelMenu,
   .labelClose,
@@ -159,14 +160,15 @@
     transition-property: transform;
   }
 
-  .isOpen .labelMenu,
-  .isOpen .labelClose,
-  .isOpen .menuIcon path {
+  .isExpanded .labelMenu,
+  .isExpanded .labelClose,
+  .isExpanded .menuIcon path {
     transition-duration: 100ms;
   }
 }
 
-/* Open state (Figma State=Open04): full screen height */
+/* Open state (Figma State=Open04): full screen height. Stays while the items
+   fold away on closing (.isClosing). */
 .isOpen {
   height: 100dvh;
 }
@@ -218,7 +220,47 @@
   }
 }
 
+/*
+ * Closing: the opening in reverse, quicker. The last item folds up first, back
+ * toward its top right edge, and "Work" last; 40ms apart, 0.3s each. `reverse`
+ * also turns the ease-out round (starts gently, speeds up as it leaves). About
+ * 0.4s in all, then the panel goes (Navbar.tsx › MENU_CLOSE_MS).
+ * Not when a link opens another page, or past mobile: gone at once.
+ * Reduced motion: gone at once.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .isClosing .navMobileList > li {
+    animation: menuItemFold 0.3s cubic-bezier(0.22, 1, 0.36, 1) reverse both;
+  }
+
+  .isClosing .navMobileList > li:nth-last-child(2) {
+    animation-delay: 40ms;
+  }
+
+  .isClosing .navMobileList > li:nth-last-child(3) {
+    animation-delay: 80ms;
+  }
+
+  .isClosing .navMobileList > li:nth-last-child(4) {
+    animation-delay: 120ms;
+  }
+}
+
 @keyframes menuItemUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+    clip-path: inset(0 0 100% 0 round 8px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 8px);
+  }
+}
+
+/* The same motion as menuItemUnfold, under its own name so closing starts a
+   new animation (played in reverse) */
+@keyframes menuItemFold {
   from {
     opacity: 0;
     transform: translateY(-8px) scale(0.92);
@@ -292,18 +334,33 @@
   }
 }
 
-/* ── Entrance on Home (MOTION.md › Hero – entrance) ───────────
- * All sizes: first thing on the page, comes down from above (40px) and fades in, soft
- * and smooth; the hero heading follows 0.5s later (Hero.module.css).
- * Reduced motion: no entrance. `backwards` leaves no transform behind. */
+/* ── Entrance and exit (MOTION.md › Hero – entrance, Page transitions) ──
+ * Entrance, on every page (Home and case study): first thing on the page, comes
+ * down from above (40px) and fades in, soft and smooth; on Home the hero heading
+ * follows 0.5s later (Hero.module.css). `backwards` leaves no transform behind.
+ * Exit, when leaving Home for another page (PageTransition sets
+ * [data-page-leaving]): exactly the entrance in reverse — up 40px and fade out,
+ * same 1.2s and curve.
+ * Reduced motion: neither. */
 @media (prefers-reduced-motion: no-preference) {
   .enter {
     animation: navbarFromAbove 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  :global(:root[data-page-leaving]) .navbar {
+    animation: navbarToAbove 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }
 
 @keyframes navbarFromAbove {
   from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes navbarToAbove {
+  to {
     opacity: 0;
     transform: translateY(-40px);
   }

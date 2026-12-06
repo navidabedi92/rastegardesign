@@ -13,17 +13,19 @@ export default function TestimonialCard() {
           <p>{quote}</p>
         </blockquote>
       </div>
-      {/* Author Container */}
+      {/* Author Container (photo only when one is set in content/home.ts) */}
       <figcaption className={styles.author}>
-        <img
-          src={author.photo}
-          alt={author.photoAlt}
-          width={50}
-          height={50}
-          loading="lazy"
-          decoding="async"
-          className={styles.avatar}
-        />
+        {author.photo && (
+          <img
+            src={author.photo}
+            alt={author.photoAlt ?? ""}
+            width={50}
+            height={50}
+            loading="lazy"
+            decoding="async"
+            className={styles.avatar}
+          />
+        )}
         <span className={styles.authorInfo}>
           <span className={styles.authorName}>{author.name}</span>
           <span className={styles.authorRole}>{author.role}</span>

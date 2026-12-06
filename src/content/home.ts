@@ -96,7 +96,16 @@ export const testimonial = {
   author: {
     name: "Fayyaz",
     role: "Co-Founder (Ariyana)",
-    photo: "/images/testimonial-avatar.webp",
-    photoAlt: "Fayyaz",
-  },
+    // No photo for now (permission not confirmed). To show one, add e.g.
+    // photo: "/images/testimonial-avatar.webp", photoAlt: "Fayyaz"
+    // and its entry in scripts/images.manifest.mjs.
+  } as TestimonialAuthor,
+};
+
+export type TestimonialAuthor = {
+  name: string;
+  role: string;
+  /** Optional: without it the card shows name and role only */
+  photo?: string;
+  photoAlt?: string;
 };

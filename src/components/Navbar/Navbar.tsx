@@ -9,6 +9,17 @@ import styles from "./Navbar.module.css";
 const HOME = "/";
 
 /**
+ * Mobile menu closing (MOTION.md › Mobile menu): the items fold back up, last
+ * one first, 40ms apart, 0.3s each (Navbar.module.css › Closing). The panel goes
+ * when the first item has folded away.
+ */
+const MENU_FOLD_STAGGER_MS = 40;
+const MENU_FOLD_MS = 300;
+const MENU_CLOSE_MS = (navItems.length - 1) * MENU_FOLD_STAGGER_MS + MENU_FOLD_MS;
+
+type MenuState = "closed" | "open" | "closing";
+
+/**
  * While a smooth navbar scroll runs, lay the Work card stack flat (no pinning,
  * no recede; WorkSection.module.css) so the page arrives in one clean move.
  * Only when the cards are off screen at the start, so nothing visibly snaps.
@@ -122,14 +133,16 @@ function useActiveSection(onHome: boolean): string | null {
 }
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<MenuState>("closed");
+  const open = menu === "open";
+  const closeTimer = useRef(0);
   const menuId = useId();
   const pathname = usePathname();
   const savedOverflow = useRef<string | null>(null);
 
-  // Entrance on Home (MOTION.md › Hero – entrance). The header is re-created on every
-  // page change and when the page comes back from the browser cache, so the entrance
-  // starts from the beginning each time Home is entered.
+  // Entrance on every page (MOTION.md › Hero – entrance, Page transitions). The header
+  // is re-created on every page change and when the page comes back from the browser
+  // cache, so the entrance starts from the beginning each time a page is entered.
   const [restored, setRestored] = useState(0);
   useEffect(() => {
     const onPageShow = (event: PageTransitionEvent) => {
@@ -151,18 +164,29 @@ export default function Navbar() {
     savedOverflow.current = null;
   };
 
-  // Close synchronously: the page must be scrollable again before we scroll it.
-  const closeMenu = useCallback(() => {
+  // The page is unlocked at once (it must be scrollable before we scroll it); the
+  // menu folds away over it. `animate: false` = gone at once: when another page
+  // opens (the page transition takes over) or the screen grows past mobile.
+  const closeMenu = useCallback((animate = true) => {
     unlockScroll();
-    setOpen(false);
+    window.clearTimeout(closeTimer.current);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!animate || reducedMotion) {
+      setMenu("closed");
+      return;
+    }
+    setMenu((state) => (state === "closed" ? state : "closing"));
+    closeTimer.current = window.setTimeout(() => setMenu("closed"), MENU_CLOSE_MS);
   }, []);
 
   const toggleMenu = () => {
     if (open) {
       closeMenu();
     } else {
+      // Also while it is still folding away: it opens again
+      window.clearTimeout(closeTimer.current);
       lockScroll();
-      setOpen(true);
+      setMenu("open");
     }
   };
 
@@ -171,7 +195,7 @@ export default function Navbar() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
     // Same breakpoint as the CSS: the page width (no scrollbar), not the window width.
-    const onResize = () => document.body.clientWidth >= TABLET_MIN_WIDTH && closeMenu();
+    const onResize = () => document.body.clientWidth >= TABLET_MIN_WIDTH && closeMenu(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -183,7 +207,13 @@ export default function Navbar() {
   const activeSection = useActiveSection(pathname === HOME);
 
   // Never leave the page locked (e.g. on unmount)
-  useEffect(() => () => unlockScroll(), []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(closeTimer.current);
+      unlockScroll();
+    },
+    [],
+  );
 
   // After Esc, Chrome keeps the keyboard focus ring on the (still focused) trigger,
   // even when it is then clicked with the mouse. Re-focusing on mouse press clears it.
@@ -192,7 +222,7 @@ export default function Navbar() {
   };
 
   const onSectionClick = (e: MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-    closeMenu();
+    closeMenu(pathname === HOME);
     // On Home: stay on the page and scroll. Elsewhere: let <Link> open "/#id",
     // which lands directly on the section.
     if (pathname === HOME) {
@@ -203,7 +233,7 @@ export default function Navbar() {
 
   // Logo: on Home, scroll to the hero. Elsewhere, <Link> opens Home at the top.
   const onLogoClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    closeMenu();
+    closeMenu(pathname === HOME);
     if (pathname === HOME) {
       e.preventDefault();
       requestAnimationFrame(scrollToTop);
@@ -229,13 +259,13 @@ export default function Navbar() {
         );
       case "mailto":
         return (
-          <a href={item.href} className={cls} onClick={closeMenu} {...current}>
+          <a href={item.href} className={cls} onClick={() => closeMenu()} {...current}>
             {item.label}
           </a>
         );
       case "external":
         return (
-          <a href={item.href} className={cls} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+          <a href={item.href} className={cls} target="_blank" rel="noopener noreferrer" onClick={() => closeMenu()}>
             {item.label}
           </a>
         );
@@ -245,7 +275,15 @@ export default function Navbar() {
   return (
     <header
       key={`${pathname}-${restored}`}
-      className={`${styles.navbar} ${open ? styles.isOpen : ""} ${pathname === HOME ? styles.enter : ""}`}
+      className={[
+        styles.navbar,
+        styles.enter,
+        menu !== "closed" && styles.isOpen, // the panel: open, or folding away
+        open && styles.isExpanded, // the trigger: "close" + X
+        menu === "closing" && styles.isClosing,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <div className={styles.container}>
         <Link href={HOME} className={styles.logo} aria-label="Zahra — home" onClick={onLogoClick}>
@@ -288,7 +326,13 @@ export default function Navbar() {
       </div>
 
       {/* Mobile: open menu (Figma Navbar-mobile, State=Open04) */}
-      <nav id={menuId} className={styles.navMobile} aria-label="Main" hidden={!open}>
+      <nav
+        id={menuId}
+        className={styles.navMobile}
+        aria-label="Main"
+        hidden={menu === "closed"}
+        inert={menu === "closing"}
+      >
         <ul className={styles.navMobileList}>
           {navItems.map((item) => (
             <li key={item.label}>{renderLink(item, styles.navMobileLink)}</li>

@@ -137,7 +137,8 @@ ol {
  * (data-reveal-ready, see layout.tsx) and motion is allowed, so the content
  * is never lost without JS or with reduced motion.
  * [data-reveal="mobile"]: enters this way on mobile only (Work cards 2+, which
- * arrive through the card stack on tablet and desktop).
+ * arrive through the card stack on tablet and desktop). "desktop" / "compact":
+ * desktop only / tablet + mobile only (case study text rows).
  */
 @media (prefers-reduced-motion: no-preference) {
   :root[data-reveal-ready] [data-reveal] {
@@ -157,6 +158,23 @@ ol {
       transform: none;
     }
   }
+
+  /* [data-reveal="desktop"]: enters this way on desktop only;
+     [data-reveal="compact"]: on tablet and mobile only (a text row enters as one
+     unit on desktop, heading and paragraphs one by one below 1440). */
+  @container page (max-width: 1439.98px) {
+    :root[data-reveal-ready] [data-reveal="desktop"]:not([data-revealed]) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @container page (min-width: 1440px) {
+    :root[data-reveal-ready] [data-reveal="compact"]:not([data-revealed]) {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 /* Project cards keep the real cursor; the label (ProjectCursor) follows next
@@ -165,4 +183,14 @@ ol {
 [data-cursor="soon"],
 [data-cursor="soon"] * {
   cursor: default;
+}
+
+/* Leaving Home for another page (PageTransition): everything except the navbar
+   simply fades out (the navbar has its own exit, Navbar.module.css). */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-page-leaving] main,
+  :root[data-page-leaving] footer {
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.37, 0, 0.63, 1);
+  }
 }
