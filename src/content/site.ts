@@ -34,14 +34,14 @@ export const sectionIds = {
 export type NavItem =
   /** Scrolls to a Home section (from other pages: opens Home at that section) */
   | { kind: "section"; label: string; sectionId: string }
-  /** Opens the email app. `sectionId`: the Home section it stands for (navbar active state) */
-  | { kind: "mailto"; label: string; href: string; sectionId?: string }
+  /** Opens the email app. An action, not a place: never shown as selected (8 Dec) */
+  | { kind: "mailto"; label: string; href: string }
   /** External link, new tab. `accent` = "Seconary" type in Figma */
   | { kind: "external"; label: string; href: string; accent?: boolean };
 
 export const navItems: NavItem[] = [
   { kind: "section", label: "Work", sectionId: sectionIds.work },
   { kind: "section", label: "About", sectionId: sectionIds.about },
-  { kind: "mailto", label: "Contact", href: mailtoHref, sectionId: sectionIds.contact },
+  { kind: "mailto", label: "Contact", href: mailtoHref },
   { kind: "external", label: "Get CV", href: site.cvUrl, accent: true },
 ];

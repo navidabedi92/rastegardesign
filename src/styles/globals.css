@@ -27,6 +27,13 @@ html {
    */
   scrollbar-width: thin;
   scrollbar-color: var(--color-neutral-600) transparent;
+  /*
+   * No tap highlight on phones (Chrome on Android draws a blue box around a
+   * tapped link or button, Safari a grey one). Tap feedback comes from the
+   * press states instead (PressFeedback.tsx, [data-pressed]); the keyboard focus
+   * ring below is unaffected.
+   */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /*

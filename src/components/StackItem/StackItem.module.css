@@ -69,6 +69,16 @@
   }
 }
 
+/* Pressed on touch (PressFeedback.tsx): the same look as hover */
+.item[data-pressed] {
+  background-color: var(--color-neutral-850);
+}
+
+.item[data-pressed] .arrow {
+  color: var(--color-neutral-300);
+  transform: translateX(-4.7px) rotate(-34.53deg);
+}
+
 /* Figma: On hover → Change to Hovered, Smart Animate, Ease out, 300ms
    (and back the same way when the pointer leaves). */
 @media (prefers-reduced-motion: no-preference) {

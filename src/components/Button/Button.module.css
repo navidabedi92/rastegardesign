@@ -24,6 +24,11 @@
   }
 }
 
+/* Pressed on touch (PressFeedback.tsx): the same look as hover */
+.button[data-pressed] {
+  background-color: var(--color-neutral-700);
+}
+
 /* Type=Small */
 .small,
 .responsive {

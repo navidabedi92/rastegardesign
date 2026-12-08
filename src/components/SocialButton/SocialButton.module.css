@@ -14,6 +14,11 @@
   }
 }
 
+/* Pressed on touch (PressFeedback.tsx): the same look as hover */
+.button[data-pressed] {
+  background-color: var(--color-neutral-700);
+}
+
 /* Figma: On hover → Change to Hovered, Smart Animate, Ease out, 300ms
    (and back the same way when the pointer leaves). */
 @media (prefers-reduced-motion: no-preference) {

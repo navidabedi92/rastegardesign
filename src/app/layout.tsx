@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import Footer from "@/components/Footer/Footer";
 import PageTransition from "@/components/PageTransition/PageTransition";
 import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
+import PressFeedback from "@/components/PressFeedback/PressFeedback";
 import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/siteUrl";
 import "@/styles/globals.css";
@@ -56,6 +57,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <RevealOnScroll />
           {/* Exit when leaving Home for another page (navbar up, content fades) */}
           <PageTransition />
+          {/* Touch: the desktop hover look while a link or button is pressed ([data-pressed]) */}
+          <PressFeedback />
         </div>
       </body>
     </html>

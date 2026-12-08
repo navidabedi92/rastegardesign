@@ -86,9 +86,11 @@ const TABLET_MIN_WIDTH = 834;
 
 /**
  * Active section (MOTION.md › Navbar active section): the item of the section
- * the visitor is in turns Neutral/400 (CSS .isActive, with a short fade).
+ * the visitor is in is selected (CSS .isActive, with a short fade).
  * "In a section" = the section crosses the focus line, 35% down the screen; in
- * the hero nothing is active. Contact stands for the footer. On a case study
+ * the hero nothing is active. The footer counts as "contact", but no item is
+ * selected there: Contact opens the email app (an action, like Get CV), so it
+ * never shows as a place you're in (8 Dec). On a case study
  * (/work/…) Work is active, as the case study belongs to Work; on any other
  * page (the 404) nothing is.
  */
@@ -244,7 +246,8 @@ export default function Navbar() {
   };
 
   const renderLink = (item: NavItem, className: string) => {
-    const isActive = item.kind !== "external" && !!item.sectionId && item.sectionId === activeSection;
+    // Only items that take you to a place can be selected (Work, About)
+    const isActive = item.kind === "section" && item.sectionId === activeSection;
     const cls = `${className} ${item.kind === "external" && item.accent ? styles.accent : ""} ${isActive ? styles.isActive : ""}`;
     // Screen readers: "current location" on Home (not on the case study)
     const current = isActive && pathname === HOME ? { "aria-current": "location" as const } : {};

@@ -78,6 +78,22 @@
   }
 }
 
+/* Pressed on touch (PressFeedback.tsx): the same look as hover */
+.navInlineLink[data-pressed],
+.navMobileLink[data-pressed] {
+  color: var(--color-neutral-200);
+}
+
+.navInlineLink.isActive[data-pressed],
+.navMobileLink.isActive[data-pressed] {
+  color: var(--color-neutral-0);
+}
+
+.navInlineLink.accent[data-pressed],
+.navMobileLink.accent[data-pressed] {
+  color: var(--color-brand-300);
+}
+
 /* ── Mobile (< 834px): Navbar-mobile ──────────────────────── */
 
 .container {

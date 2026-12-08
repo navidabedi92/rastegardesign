@@ -14,15 +14,23 @@ type Variant = "view" | "soon";
  * next to it (20px right and down) and follows it with a light easing. It fades
  * and scales in on entering a card and disappears at once on leaving. The card under
  * the pointer is checked on every move and scroll, so it stays right while the
- * stacked cards slide under a still mouse. Touch screens: nothing (no hover).
+ * stacked cards slide under a still mouse.
+ * Touch (8 Dec): the same pill on press, as the card's press state — placed
+ * centred above the finger (so the finger doesn't hide it), shown 100ms after
+ * the finger lands or at once on a quick tap, gone if the touch turns into a
+ * scroll. "Coming soon" stays 1.2s after lifting, then goes; "View" stays while
+ * the case study opens.
  * Reduced motion: no easing or scaling, it just follows.
  */
 const FOLLOW = 0.35; // share of the remaining distance per frame (~60fps)
+const TOUCH_SHOW_DELAY_MS = 100; // as PressFeedback: no flash when a scroll starts
+const TOUCH_HOLD_MS = { view: 1500, soon: 1200 }; // after the finger lifts
 
 export default function ProjectCursor({ labels }: { labels: Record<Variant, string> }) {
   const pill = useRef<HTMLDivElement>(null);
   const [variant, setVariant] = useState<Variant | null>(null);
   const [shown, setShown] = useState<Variant>("view");
+  const [touch, setTouch] = useState(false);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -64,6 +72,7 @@ export default function ProjectCursor({ labels }: { labels: Record<Variant, stri
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+      setTouch(false);
       hasPointer = true;
       target = { x: e.clientX, y: e.clientY };
       check();
@@ -91,17 +100,74 @@ export default function ProjectCursor({ labels }: { labels: Record<Variant, stri
       setVariant(null);
     };
 
+    // ── Touch: the pill as the card's press state ──
+    let touchCard: HTMLElement | null = null;
+    let touchShowing = false;
+    let showTimer = 0;
+    let hideTimer = 0;
+
+    const showTouch = (v: Variant) => {
+      touchShowing = true;
+      setTouch(true);
+      setShown(v);
+      setVariant(v);
+    };
+    const hideTouch = () => {
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+      touchCard = null;
+      if (!touchShowing) return;
+      touchShowing = false;
+      setVariant(null);
+    };
+    const onTouchDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" || !e.isPrimary) return;
+      hideTouch();
+      const card = (e.target as Element | null)?.closest<HTMLElement>("[data-cursor]");
+      if (!card) return;
+      touchCard = card;
+      setTouch(true); // touch placement first, while hidden: the pill grows in place
+      pos = target = { x: e.clientX, y: e.clientY };
+      place();
+      const v = card.dataset.cursor as Variant;
+      showTimer = window.setTimeout(() => showTouch(v), TOUCH_SHOW_DELAY_MS);
+    };
+    const onTouchUp = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" || !touchCard) return;
+      window.clearTimeout(showTimer);
+      const v = touchCard.dataset.cursor as Variant;
+      touchCard = null;
+      showTouch(v);
+      hideTimer = window.setTimeout(hideTouch, TOUCH_HOLD_MS[v]);
+    };
+    const onTouchCancel = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") hideTouch();
+    };
+    const onTouchScroll = () => {
+      if (touchShowing && !touchCard) hideTouch();
+    };
+
     enable();
     finePointer.addEventListener("change", enable);
+    document.addEventListener("pointerdown", onTouchDown, { passive: true });
+    document.addEventListener("pointerup", onTouchUp, { passive: true });
+    document.addEventListener("pointercancel", onTouchCancel, { passive: true });
+    window.addEventListener("scroll", onTouchScroll, { passive: true });
     return () => {
       finePointer.removeEventListener("change", enable);
+      document.removeEventListener("pointerdown", onTouchDown);
+      document.removeEventListener("pointerup", onTouchUp);
+      document.removeEventListener("pointercancel", onTouchCancel);
+      window.removeEventListener("scroll", onTouchScroll);
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
       disable();
       cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
-    <div ref={pill} className={styles.cursor} aria-hidden="true">
+    <div ref={pill} className={`${styles.cursor} ${touch ? styles.isTouch : ""}`} aria-hidden="true">
       <div className={`${styles.pill} ${variant ? styles.isVisible : ""}`}>
         <span className={styles.label}>{labels[shown]}</span>
         {shown === "view" && (

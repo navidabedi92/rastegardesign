@@ -73,6 +73,15 @@
   }
 }
 
+/* Pressed on touch (PressFeedback.tsx): the same look as hover */
+.segment:not(.selected)[data-pressed] {
+  border-radius: var(--outer);
+}
+
+.segment.selected[data-pressed] {
+  background-color: var(--color-neutral-300);
+}
+
 /*
  * Motion, measured from the Material 3 reference video (8 Dec) — two springs,
  * written as linear() curves (sampled every 10ms):
