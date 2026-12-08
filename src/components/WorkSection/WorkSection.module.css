@@ -57,7 +57,8 @@
 /* ── Stacked cards on scroll (WorkStack.tsx) ─────────────────
  * Tablet and desktop only, off with reduced motion.
  * Each card holds at --stack-top (sticky). After a short hold (the extra gap)
- * the next card slides up over it, and as it comes (--stack-p 0 → 1) the
+ * the next card slides up over it; once it has risen 120px (the flat zone in
+ * WorkStack.tsx, where the card stays untouched and sharp), as it comes (--stack-p 0 → 1) the
  * outgoing card recedes into the distance: leans 10° clockwise, shrinks to 40%
  * and dims, ending fully hidden behind the new card. Later cards sit on top
  * (document order); the card's upward shadow (Figma) falls on the one behind.
@@ -77,6 +78,10 @@
     .layer {
       transform: rotate(calc(var(--stack-p, 0) * 10deg)) scale(calc(1 - var(--stack-p, 0) * 0.6));
       filter: brightness(calc(1 - var(--stack-p, 0) * 0.5));
+    }
+
+    /* Own GPU layer only while it moves; at rest it is drawn sharp */
+    .layer[data-stack-moving] {
       will-change: transform;
     }
   }

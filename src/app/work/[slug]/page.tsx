@@ -5,6 +5,7 @@ import CaseStudyDetails from "@/components/CaseStudy/CaseStudyDetails";
 import CaseStudyHero from "@/components/CaseStudy/CaseStudyHero";
 import CaseStudySolution from "@/components/CaseStudy/CaseStudySolution";
 import CaseStudyStory from "@/components/CaseStudy/CaseStudyStory";
+import BackToTop from "@/components/BackToTop/BackToTop";
 import { caseStudies } from "@/content/projects";
 import { site } from "@/content/site";
 
@@ -43,6 +44,8 @@ export default async function CaseStudyPage({ params }: Params) {
       <CaseStudyStory project={project} items={project.caseStudy.crossTeam} id="cross-team" />
       <CaseStudyStory project={project} items={project.caseStudy.handoff} id="handoff" />
       <CaseStudyStory project={project} items={project.caseStudy.outcome} id="outcome" />
+      {/* A long page: a way back up (appears after 2 screens, stops above the footer) */}
+      <BackToTop />
     </article>
   );
 }

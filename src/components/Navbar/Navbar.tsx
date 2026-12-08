@@ -88,8 +88,9 @@ const TABLET_MIN_WIDTH = 834;
  * Active section (MOTION.md › Navbar active section): the item of the section
  * the visitor is in turns Neutral/400 (CSS .isActive, with a short fade).
  * "In a section" = the section crosses the focus line, 35% down the screen; in
- * the hero nothing is active. Contact stands for the footer. On other pages
- * (the case study) Work is active, as the case study belongs to Work.
+ * the hero nothing is active. Contact stands for the footer. On a case study
+ * (/work/…) Work is active, as the case study belongs to Work; on any other
+ * page (the 404) nothing is.
  */
 const ACTIVE_SECTIONS = ["work", "about", "contact"] as const;
 const FOCUS_LINE = 0.35;
@@ -105,11 +106,13 @@ function sectionInView(): string | null {
   return active;
 }
 
-function useActiveSection(onHome: boolean): string | null {
+function useActiveSection(pathname: string): string | null {
+  const onHome = pathname === HOME;
+  const onWork = pathname.startsWith("/work/");
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     if (!onHome) {
-      setActive("work");
+      setActive(onWork ? "work" : null);
       return;
     }
     let frame = 0;
@@ -128,7 +131,7 @@ function useActiveSection(onHome: boolean): string | null {
       window.removeEventListener("resize", request);
       cancelAnimationFrame(frame);
     };
-  }, [onHome]);
+  }, [onHome, onWork]);
   return active;
 }
 
@@ -204,7 +207,7 @@ export default function Navbar() {
     };
   }, [open, closeMenu]);
 
-  const activeSection = useActiveSection(pathname === HOME);
+  const activeSection = useActiveSection(pathname);
 
   // Never leave the page locked (e.g. on unmount)
   useEffect(

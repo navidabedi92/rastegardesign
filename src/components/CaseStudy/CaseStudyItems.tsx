@@ -61,6 +61,10 @@ export default function CaseStudyItems({
         const video = (
           <AutoplayVideo
             src={`/videos/${item.src}`}
+            sizes={{
+              tablet: item.tabletSrc && `/videos/${item.tabletSrc}`,
+              mobile: item.mobileSrc && `/videos/${item.mobileSrc}`,
+            }}
             poster={`/videos/${item.poster}`}
             label={item.label}
             className={item.frame === "mockup" ? undefined : styles.roundedVideo}

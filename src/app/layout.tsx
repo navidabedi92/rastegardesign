@@ -5,6 +5,7 @@ import Footer from "@/components/Footer/Footer";
 import PageTransition from "@/components/PageTransition/PageTransition";
 import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import { site } from "@/content/site";
+import { SITE_URL } from "@/lib/siteUrl";
 import "@/styles/globals.css";
 
 // Self-hosted variable fonts (woff2, font-display: swap)
@@ -23,8 +24,8 @@ const interTight = localFont({
 });
 
 export const metadata: Metadata = {
-  // Absolute base for the Open Graph image URL. Set NEXT_PUBLIC_SITE_URL once the domain is known.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // Absolute base for the link-preview image URL (site.url in src/content/site.ts)
+  metadataBase: new URL(SITE_URL),
   title: site.title,
   description: site.description,
   openGraph: {

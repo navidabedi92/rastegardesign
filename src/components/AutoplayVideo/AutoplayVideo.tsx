@@ -3,6 +3,28 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./AutoplayVideo.module.css";
 
+/** Same breakpoints as the images (BRIEF §3); the browser picks one file on load. */
+const DESKTOP = "(min-width: 1440px)";
+const TABLET = "(min-width: 834px)";
+
+/** <source> list, widest screen first; a size without its own file uses the next larger one. */
+function videoSources(src: string, sizes?: { tablet?: string; mobile?: string }) {
+  const tablet = sizes?.tablet ?? src;
+  const mobile = sizes?.mobile ?? tablet;
+  const list: { url: string; media?: string }[] = [];
+  for (const item of [
+    { url: src, media: DESKTOP },
+    { url: tablet, media: TABLET },
+    { url: mobile, media: undefined },
+  ]) {
+    const last = list[list.length - 1];
+    // Same file as the size above: widen that entry instead of repeating it
+    if (last?.url === item.url) last.media = item.media;
+    else list.push({ ...item });
+  }
+  return list;
+}
+
 /**
  * A silent video that plays like a moving image (BRIEF › Videos, MOTION.md ›
  * Videos – playback):
@@ -14,16 +36,21 @@ import styles from "./AutoplayVideo.module.css";
  *     paused (or autoplay is off / refused), and for a moment after a tap on the video (tapping the video also pauses /
  *     plays it). A pause chosen by the visitor is kept until they press play;
  *   - reduced motion: no autoplay, the poster shows with the play button;
- *   - preload="none" + poster, so nothing downloads until it first plays.
+ *   - preload="none" + poster, so nothing downloads until it first plays;
+ *   - `sizes`: smaller pre-shrunk files for tablet / phone screens (the browser
+ *     downscales large videos roughly, so each screen gets one made for it).
  * `className` sizes the wrapper; the video fills it (object-fit: cover).
  */
 export default function AutoplayVideo({
   src,
+  sizes,
   poster,
   label,
   className,
 }: {
+  /** Desktop file (also used by smaller screens without their own) */
   src: string;
+  sizes?: { tablet?: string; mobile?: string };
   poster: string;
   /** What the video shows, for screen readers */
   label: string;
@@ -98,7 +125,6 @@ export default function AutoplayVideo({
       <video
         ref={videoRef}
         className={styles.video}
-        src={src}
         poster={poster}
         muted
         loop
@@ -110,7 +136,11 @@ export default function AutoplayVideo({
         onPause={() => setPlaying(false)}
         // A tap / click on the video pauses or plays it too (mainly for touch)
         onClick={toggle}
-      />
+      >
+        {videoSources(src, sizes).map(({ url, media }) => (
+          <source key={url} src={url} media={media} type="video/mp4" />
+        ))}
+      </video>
       <button
         type="button"
         className={styles.toggle}

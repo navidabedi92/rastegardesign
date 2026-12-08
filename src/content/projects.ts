@@ -57,13 +57,17 @@ export type CaseStudyItem =
    */
   | { type: "image"; image: string; imageAlt: string; width: "wide" | "full" }
   /**
-   * A video: /videos/<src>; `poster`: a still from it (the first frame, or a later
+   * A video: /videos/<src> (desktop); `tabletSrc` / `mobileSrc`: smaller copies
+   * made for those screens (a size without one uses the next larger file).
+   * `poster`: a still from it (the first frame, or a later
    * one when the first is empty), in /videos/. `frame`: "mockup" = in the
    * device mockup (Monyex Mockup, 1104 on desktop); "rounded" = on its own with
    * rounded corners (24 mobile / 28 tablet, desktop), `desktopWidth` wide on desktop.
    */
-  | { type: "video"; src: string; poster: string; label: string; frame: "mockup" }
-  | { type: "video"; src: string; poster: string; label: string; frame: "rounded"; desktopWidth: number };
+  | ({ type: "video"; src: string; tabletSrc?: string; mobileSrc?: string; poster: string; label: string } & (
+      | { frame: "mockup" }
+      | { frame: "rounded"; desktopWidth: number }
+    ));
 
 /** One side of a Before / After comparison */
 export type ComparisonState = {
@@ -274,7 +278,9 @@ export const projects: Project[] = [
           },
           {
             type: "video",
+            // 1294px source: desktop and tablet share it; phones get a 930px copy (3× of 310)
             src: "Table prototype.mp4",
+            mobileSrc: "Table prototype-mobile.mp4",
             poster: "Table prototype-poster.webp",
             frame: "mockup",
             label:
@@ -338,7 +344,10 @@ export const projects: Project[] = [
       crossTeam: [
         {
           type: "video",
+          // Original 2218px on desktop; 1508 (2× of 754) on tablet, 1026 (3× of 342) on phones
           src: "Moneyx Collaboration Motion.mp4",
+          tabletSrc: "Moneyx Collaboration Motion-tablet.mp4",
+          mobileSrc: "Moneyx Collaboration Motion-mobile.mp4",
           poster: "Moneyx Collaboration Motion-poster.webp",
           frame: "rounded",
           desktopWidth: 1110,
@@ -450,7 +459,7 @@ export const projects: Project[] = [
     hasCaseStudy: false,
     card: {
       description: "Designing a Grocery Shopping Experience Around Affordable Essential Bundles",
-      outcome: "Launched as a standalone experience inside Maknak, from browsing to delivery",
+      outcome: "Launched as a dedicated experience within Maknak, from browsing to delivery",
       year: "2025",
       role: "Product Designer",
       services: ["End-to-End Flow", "Mobile UI", "Design System", "Visual Identity"],

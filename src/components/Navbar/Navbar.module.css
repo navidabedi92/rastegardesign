@@ -39,11 +39,13 @@
   color: var(--color-brand-accent);
 }
 
-/* Active section (Navbar.tsx › useActiveSection): Neutral/400, fading in and
-   out like the hover (ease out, 300ms). Hover still wins while hovered. */
+/* Active section (Navbar.tsx › useActiveSection): the label turns white
+   (Neutral/0; the others stay Neutral/500), fading like the hover (ease out,
+   300ms). Same in the navbar and the open mobile menu. (7 Dec: replaces the
+   Neutral/400 label, too faint, and the accent dot, which competed with Get CV.) */
 .navInlineLink.isActive,
 .navMobileLink.isActive {
-  color: var(--color-neutral-400);
+  color: var(--color-neutral-0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -61,6 +63,12 @@
   .navInlineLink:hover,
   .navMobileLink:hover {
     color: var(--color-neutral-200);
+  }
+
+  /* The selected item stays white while hovered */
+  .navInlineLink.isActive:hover,
+  .navMobileLink.isActive:hover {
+    color: var(--color-neutral-0);
   }
 
   /* "Get CV" hovered: Brand/300 (Figma Navbar Button, Type=Seconary, State=Hovered; both navbars) */

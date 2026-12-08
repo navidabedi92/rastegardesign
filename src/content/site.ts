@@ -1,17 +1,25 @@
 /**
  * Site-wide content and links. Edit here, not in components.
- * The CV link is a placeholder until the real one is ready.
  */
 
 export const site = {
-  name: "Zahra",
-  title: "Zahra — Product Designer",
+  /** Full name: browser tabs and search results (people search for "Zahra Rastegar") */
+  name: "Zahra Rastegar",
+  title: "Zahra Rastegar — Product Designer",
   description:
     "Product designer making complicated products easier to live with, with most of her work in fintech.",
   /** Used by every Contact button/link (navbar, hero, footer) */
   email: "rastegarz13@gmail.com",
+  /**
+   * The site's public address, without a slash at the end — e.g.
+   * "https://zahrarastegar.com". Used for link previews (LinkedIn, WhatsApp…),
+   * sitemap.xml and robots.txt. Fill in once the domain is bought, then rebuild.
+   * See DEPLOY.md.
+   */
+  url: "",
   linkedinUrl: "https://www.linkedin.com/in/zahra-rastegar-861753244/",
-  cvUrl: "https://example.com/zahra-cv.pdf",
+  /** "Get CV": the resume PDF in public/ (source: resume/resume.html), opens in a new tab */
+  cvUrl: "/Zahra-Rastegar-Resume.pdf",
 } as const;
 
 export const mailtoHref = `mailto:${site.email}`;

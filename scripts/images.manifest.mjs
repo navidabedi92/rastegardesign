@@ -3,7 +3,9 @@
  *
  * Each entry turns one PNG from ../Assets into one WebP in public/.
  * `displayWidth` is the width the image is shown at in its Figma frame;
- * the WebP is exported at 2× that width (never upscaled past the source).
+ * the WebP is exported at 2× that width (never upscaled past the source),
+ * at quality 90. Phones also get a 3× file (name-mobile@3x.webp) when the
+ * source is big enough — <ResponsiveImage> serves it to 3× screens.
  *
  * Add entries section by section as the site is built.
  */
@@ -11,18 +13,27 @@
 const SIZES = ["desktop", "tablet", "mobile"];
 
 /**
- * One image that exists as name-desktop / name-tablet / name-mobile.
+ * One image that exists as name-desktop / name-tablet / name-mobile,
+ * plus name-mobile@3x for 3× phone screens.
  * @param {string} name  Figma layer name without the size suffix
  * @param {{desktop:number, tablet:number, mobile:number}} widths  display widths (px) per frame
  * @param {{dir?: string}} [opts]  sub-folder inside images/ (e.g. "components")
  */
 function responsive(name, widths, opts = {}) {
   const dir = opts.dir ? `${opts.dir}/` : "";
-  return SIZES.map((size) => ({
-    src: `images/${dir}${name}-${size}.png`,
-    out: `images/${dir}${name}-${size}.webp`,
-    displayWidth: widths[size],
-  }));
+  return [
+    ...SIZES.map((size) => ({
+      src: `images/${dir}${name}-${size}.png`,
+      out: `images/${dir}${name}-${size}.webp`,
+      displayWidth: widths[size],
+    })),
+    mobile3x(`images/${dir}${name}-mobile.png`, `images/${dir}${name}-mobile@3x.webp`, widths.mobile),
+  ];
+}
+
+/** 3× phone file; skipped by the build when the source is too small. */
+function mobile3x(src, out, displayWidth) {
+  return { src, out, displayWidth, scale: 3, optional: true };
 }
 
 /**
@@ -81,6 +92,7 @@ export const images = [
     out: `images/moneyx-cs-currency-exchange-${size}.webp`,
     displayWidth,
   })),
+  mobile3x("images/moneyx-cs-forms-after-mobile.png", "images/moneyx-cs-currency-exchange-mobile@3x.webp", 342),
   // Solution → Design System: 1200 (desktop) / 754 (tablet) / 342 (mobile)
   ...responsive("moneyx-cs-design-system", { desktop: 1200, tablet: 754, mobile: 342 }),
   // Before / After comparisons (Forms, Tables, Dashboard): the image fills the

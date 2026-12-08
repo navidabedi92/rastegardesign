@@ -1,0 +1,86 @@
+/*
+ * 404 — not in Figma. Same type and spacing as the case study hero:
+ * padding-top 172 / 200 / 200, label Body Medium/Bold · Body Large/Bold ·
+ * Body XLarge/Tight-Bold in capitals, title H8 Bold · H6 Tight-Bold ·
+ * H5 Tight-Bold, then a short line in Neutral/400 and the Button (Type=Small;
+ * on mobile with 40px side padding instead of 68, so it fits the 342 column).
+ */
+.section {
+  display: flex;
+  justify-content: center;
+  padding: var(--case-study-hero-padding-top) var(--page-margin) var(--section-padding-top);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  max-width: 342px;
+  text-align: center;
+  color: var(--color-neutral-0);
+}
+
+.label {
+  font: var(--type-body-medium-bold);
+  text-transform: uppercase;
+  color: var(--color-neutral-400);
+}
+
+.title {
+  font: var(--type-heading-h8-bold);
+  text-wrap: balance;
+}
+
+.text {
+  font: var(--type-body-medium-medium);
+  color: var(--color-neutral-400);
+}
+
+.button {
+  margin-top: var(--space-36);
+  padding-inline: var(--space-40);
+}
+
+/* ── Tablet (834–1439px) ───────────────────────────────────── */
+@container page (min-width: 834px) {
+  .container {
+    max-width: 754px;
+  }
+
+  .label {
+    font: var(--type-body-large-bold);
+  }
+
+  .title {
+    font: var(--type-heading-h6-tight-bold);
+  }
+
+  .text {
+    font: var(--type-body-large-medium);
+  }
+
+  .button {
+    margin-top: var(--space-48);
+    padding-inline: 68px; /* Figma Button Small: raw 68 */
+  }
+}
+
+/* ── Desktop (≥ 1440px) ────────────────────────────────────── */
+@container page (min-width: 1440px) {
+  .container {
+    max-width: 1200px;
+  }
+
+  .label {
+    font: var(--type-body-xlarge-tight-bold);
+  }
+
+  .title {
+    font: var(--type-heading-h5-tight-bold);
+  }
+
+  .text {
+    font: var(--type-body-xlarge-medium);
+  }
+}

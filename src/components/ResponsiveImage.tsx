@@ -32,6 +32,7 @@ function file(base: string, size: string) {
 
 /**
  * <picture> with the -desktop / -tablet / -mobile WebP files (BRIEF §7).
+ * Phones get -mobile (2×) or -mobile@3x (3× screens) when the 3× file exists.
  * width/height come from the generated sizes file, so the layout never jumps.
  */
 export default function ResponsiveImage({
@@ -45,6 +46,7 @@ export default function ResponsiveImage({
 }: Props) {
   const base = `/images/${dir ? `${dir}/` : ""}${name}`;
   const mobile = file(base, "mobile");
+  const mobile3x = known[`${base}-mobile@3x.webp`] ? `${base}-mobile@3x.webp` : undefined;
 
   return (
     <picture>
@@ -54,6 +56,7 @@ export default function ResponsiveImage({
       })}
       <img
         src={mobile.url}
+        srcSet={mobile3x ? `${mobile.url} 2x, ${mobile3x} 3x` : undefined}
         width={mobile.width}
         height={mobile.height}
         alt={alt}

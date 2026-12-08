@@ -1,4 +1,4 @@
-/* Figma: Connected Button Group (2069:2606) — row, gap 2, Hug */
+/* Figma: Connected Button Group (3255:3901) — row, gap 2, Hug */
 .group {
   display: flex;
   align-items: center;
@@ -6,14 +6,29 @@
   flex: 0 0 auto;
 }
 
-/* Segment: Fixed 65 × Hug, padding 6 12, Body Small/Tight-Medium */
+/*
+ * Segment (Figma: Building blocks 3255:3778), Hug:
+ *   Size=Small (mobile):            padding 6 12, Body Small/Tight-Medium (14px), 32 tall
+ *   Size=Medium (tablet, desktop):  padding 8 12, Body Medium/Tight-Medium (16px), 38 tall
+ *   Unselected: Neutral/700, Neutral/200 text; outer corners 12, the corners
+ *               facing the other segment 4. Hovered: all four corners 12.
+ *   Selected:   a white pill, Neutral/950 text. Hovered: Neutral/300.
+ * Every change (hover, selection) animates colour and corners together, timed
+ * like the Material 3 reference video (see Motion below) — on selection the new
+ * segment rounds into the pill while the old one squares off.
+ * "Pill" is half the height (16 / 19px), not 100px: a larger radius looks the same,
+ * so animating from 100 would spend most of the time on no visible change.
+ */
 .segment {
+  --pill: 16px;
+  --outer: 12px;
+  --inner: 4px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 65px;
   padding: 6px var(--space-12); /* Figma: raw 6 */
-  border-radius: 100px;
+  border: 0;
   background-color: var(--color-neutral-700);
   font: var(--type-body-small-tight-medium);
   color: var(--color-neutral-200);
@@ -21,20 +36,64 @@
   cursor: pointer;
 }
 
-/* Not selected: the corners facing the other segment are 4 */
-.first:not(.selected) {
-  border-radius: 100px 4px 4px 100px;
+/* Size=Medium (tablet / desktop): 16px text, 38 tall */
+@container page (min-width: 834px) {
+  .segment {
+    --pill: 19px;
+    padding: var(--space-8) var(--space-12);
+    font: var(--type-body-medium-tight-medium);
+  }
 }
 
-.second:not(.selected) {
-  border-radius: 4px 100px 100px 4px;
+/* Not selected: the corners facing the other segment are 4 */
+.first {
+  border-radius: var(--outer) var(--inner) var(--inner) var(--outer);
+}
+
+.second {
+  border-radius: var(--inner) var(--outer) var(--outer) var(--inner);
 }
 
 /* Selected: a white pill, Neutral/950 text */
-.selected {
+.segment.selected {
+  border-radius: var(--pill);
   background-color: var(--color-neutral-0);
   color: var(--color-neutral-950);
   cursor: default;
+}
+
+/* Hover only where there is a real pointer (no sticky hover after a tap) */
+@media (hover: hover) {
+  .segment:not(.selected):hover {
+    border-radius: var(--outer);
+  }
+
+  .segment.selected:hover {
+    background-color: var(--color-neutral-300);
+  }
+}
+
+/*
+ * Motion, measured from the Material 3 reference video (8 Dec) — two springs,
+ * written as linear() curves (sampled every 10ms):
+ *   corners  M3 Expressive "fast spatial" spring (stiffness 800, damping 0.6):
+ *            quick, overshoots ~10% and settles — 380ms
+ *   colours  M3 "default effects" spring (stiffness 1600, damping 1): no
+ *            bounce, ~90% done at 80ms — 200ms
+ * The first transition (cubic-bezier) is the fallback for browsers without
+ * linear(); the curves are written out (not as variables) so it can work.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .segment {
+    transition:
+      border-radius 380ms cubic-bezier(0.3, 1.4, 0.5, 1),
+      background-color 200ms cubic-bezier(0.2, 0.8, 0.3, 1),
+      color 200ms cubic-bezier(0.2, 0.8, 0.3, 1);
+    transition:
+      border-radius 380ms linear(0, 0.036, 0.126, 0.249, 0.388, 0.527, 0.659, 0.775, 0.874, 0.952, 1.011, 1.052, 1.078, 1.092, 1.095, 1.091, 1.082, 1.07, 1.056, 1.043, 1.031, 1.02, 1.011, 1.004, 0.998, 0.995, 0.992, 0.991, 0.991, 0.991, 0.992, 0.994, 0.995, 0.996, 0.997, 0.998, 0.999, 1, 1),
+      background-color 200ms linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.692, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 1),
+      color 200ms linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.692, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 1);
+  }
 }
 
 .segment:focus-visible {

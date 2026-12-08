@@ -17,7 +17,8 @@ type State = "before" | "after";
  * trackpad, touch, keyboard); at its end the page carries on scrolling.
  * After: the image fits the window exactly.
  * Both states sit in the same spot; the hidden one stays laid out (invisible),
- * so its image loads with the page area and the switch is instant.
+ * so its image loads with the page area. Switching crossfades the image and
+ * the heading (see the CSS / MOTION.md).
  */
 export default function Comparison({ comparison }: { comparison: ComparisonData }) {
   const [state, setState] = useState<State>("before");
@@ -31,8 +32,17 @@ export default function Comparison({ comparison }: { comparison: ComparisonData 
           {/* A caption, not a page heading: on the page it sits above the
               section's own heading (the narrative row that follows) */}
           <p className={styles.heading} id={`${id}-heading`} aria-live="polite">
-            <span className={styles.long}>{comparison[state].heading}</span>
-            <span className={styles.short}>{comparison[state].shortHeading}</span>
+            {/* For screen readers (and the card's name): the current heading only */}
+            <span className="visually-hidden">{comparison[state].heading}</span>
+            {/* On screen: both headings in one spot, crossfading */}
+            <span className={styles.headingStack} aria-hidden="true">
+              {(["before", "after"] as const).map((s) => (
+                <span key={s} className={`${styles.headingText} ${s === state ? "" : styles.inactive}`}>
+                  <span className={styles.long}>{comparison[s].heading}</span>
+                  <span className={styles.short}>{comparison[s].shortHeading}</span>
+                </span>
+              ))}
+            </span>
           </p>
           <ConnectedButtonGroup
             options={[

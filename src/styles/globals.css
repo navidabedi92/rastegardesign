@@ -20,6 +20,13 @@ html {
    * No effect on phones, where scrollbars float over the page.
    */
   scrollbar-gutter: stable;
+  /*
+   * The page scrollbar (mostly Windows; phones and Mac trackpads hide it):
+   * thin, Neutral/600 on the black page, no arrow buttons (8 Dec). Safari on
+   * Mac keeps its own overlay scrollbar.
+   */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-600) transparent;
 }
 
 /*

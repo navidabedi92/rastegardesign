@@ -35,6 +35,15 @@
   color: var(--color-neutral-0);
 }
 
+/* Both headings in one grid cell (the card keeps the taller one's height) */
+.headingStack {
+  display: grid;
+}
+
+.headingText {
+  grid-area: 1 / 1;
+}
+
 .long {
   display: none;
 }
@@ -73,6 +82,47 @@
 
 .inactive {
   visibility: hidden;
+}
+
+/* Window: the active one on top */
+.window:not(.inactive) {
+  z-index: 1;
+}
+
+/*
+ * Before ↔ After crossfade (8 Dec): 250ms, ease in-out — the site's smooth
+ * curve (as in the entrances), so the change is spread evenly and reads as a
+ * fade. (A spring curve like the toggle's was tried: it's 90% done in the
+ * first 100ms and looked instant on the big image.)
+ *   Image:   the new one fades in on top while the old one stays fully visible
+ *            underneath, then hides — a clean crossfade with no see-through dip.
+ *   Heading: the old text fades out while the new one fades in.
+ * Reduced motion: instant.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .window,
+  .headingText {
+    transition: opacity 250ms cubic-bezier(0.37, 0, 0.63, 1);
+  }
+
+  .window.inactive,
+  .headingText.inactive {
+    opacity: 0;
+  }
+
+  /* The old image stays until the new one has fully faded in */
+  .window.inactive {
+    transition:
+      opacity 0s linear 250ms,
+      visibility 0s linear 250ms;
+  }
+
+  /* The old heading fades out (and only then becomes hidden) */
+  .headingText.inactive {
+    transition:
+      opacity 250ms cubic-bezier(0.37, 0, 0.63, 1),
+      visibility 0s linear 250ms;
+  }
 }
 
 .image {
