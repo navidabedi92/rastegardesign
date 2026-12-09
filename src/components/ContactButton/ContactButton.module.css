@@ -37,11 +37,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Figma: 172×60, padding 18 / 32 with a 3px inside stroke (inside strokes don't
-     add to the size, so the border is taken off the padding) */
-  padding: 15px 29px;
-  border: 3px solid rgb(148 141 131 / 0.3);
+  /* Figma: 172×60, padding 18 / 32 */
+  padding: 18px 32px;
   border-radius: 16px;
+  /* Figma: 3px OUTSIDE stroke, so it sits outside the 172×60 pill, over the
+     page, not over the gradient (a box-shadow ring follows the radius) */
+  box-shadow: 0 0 0 3px rgb(148 141 131 / 0.3);
   background-image: linear-gradient(180.2deg, var(--color-cool-50) 33.168%, var(--color-cool-100) 119.57%);
   font: var(--type-body-xlarge-tight-bold);
   color: var(--color-cool-900);

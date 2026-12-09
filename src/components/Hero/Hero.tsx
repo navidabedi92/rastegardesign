@@ -2,6 +2,7 @@ import { hero } from "@/content/home";
 import { mailtoHref } from "@/content/site";
 import Avatar from "@/components/Avatar/Avatar";
 import ContactButton from "@/components/ContactButton/ContactButton";
+import FooterContactButton from "@/components/FooterContactButton/FooterContactButton";
 import SayHello from "@/components/SayHello/SayHello";
 import HeroMotion from "./HeroMotion";
 import styles from "./Hero.module.css";
@@ -34,6 +35,8 @@ export default function Hero() {
         {/* Intro Container (enters as one unit; the avatar follows once it has landed) */}
         <div className={styles.intro}>
           <p className={styles.introCopy}>{hero.intro}</p>
+          {/* Mobile: the static Footer Contact Button; tablet and desktop: the animated Contact Button */}
+          <FooterContactButton href={mailtoHref} label={hero.contactButton} className={styles.contactButtonMobile} />
           <ContactButton href={mailtoHref} label={hero.contactButton} animated className={styles.contactButton} />
           <SayHello label={hero.sayHello} className={styles.sayHello} />
           {/* Avatar Container: absolute in Figma, pinned right/top */}

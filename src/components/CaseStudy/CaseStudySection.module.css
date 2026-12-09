@@ -1,9 +1,9 @@
 /*
  * A case study section after the project details (Figma: Challenge, Solution,
  * Cross-Team Collaboration, Design Handoff & Documentation, Outcome & Impact).
- * Section: padding-top 96 / 120 / 160 (case-study/padding-top-casestudy), page
+ * Section: padding-top 84 / 120 / 160 (case-study/padding-top-casestudy), page
  *   margins, no bottom padding.
- * Container: column, centred, gap 96 / 120 / 160 (case-study/section-content-gap)
+ * Container: column, centred, gap 84 / 120 / 160 (case-study/section-content-gap)
  *   between groups, Fill up to 342 / 754 / 1200 (.container).
  */
 .section {

@@ -44,17 +44,6 @@
   }
 }
 
-/* Touch: centred above the finger (32px above the touch point), so the finger
-   doesn't cover it; grows from its bottom centre */
-.isTouch .pill {
-  transform: translate(-50%, calc(-100% - 32px)) scale(0.8);
-  transform-origin: 50% 100%;
-}
-
-.isTouch .pill.isVisible {
-  transform: translate(-50%, calc(-100% - 32px)) scale(1);
-}
-
 .label {
   font: 400 12px/1 var(--font-family-inter-tight);
   text-transform: uppercase;

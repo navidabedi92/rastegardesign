@@ -16,6 +16,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* The wrapper's rounded corners, on the video itself too (see
+     Mockup.module.css › .screen) */
+  border-radius: inherit;
 }
 
 .toggle {

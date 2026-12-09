@@ -241,7 +241,7 @@
 /* ── Tablet ───────────────────────────────────────────────── */
 @container page (min-width: 834px) {
   .intro {
-    gap: var(--space-20);
+    gap: var(--space-48); /* as on mobile (9 Dec) */
   }
 
   /* About Copy: Fixed 656 */

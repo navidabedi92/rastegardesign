@@ -12,7 +12,8 @@
   display: flex;
   flex-direction: column;
   padding-inline: var(--page-margin);
-  /* Figma: Neutral/1000 at 50% + background blur */
+  /* Figma: Neutral/1000 at 50% + background blur. The open mobile menu is
+     darker (65%, .isOpen below). */
   background-color: color-mix(in srgb, var(--color-neutral-1000) 50%, transparent);
   -webkit-backdrop-filter: blur(12.5px);
   backdrop-filter: blur(12.5px);
@@ -25,7 +26,9 @@
   width: 100%;
   max-width: var(--navbar-container-max);
   margin-inline: auto;
-  border-bottom: 1px solid var(--color-neutral-900);
+  /* Neutral/0 at 8% (was Neutral/900, decided 8 Dec): about the same as before on
+     black, but it turns lighter, not darker, over light images. */
+  border-bottom: 1px solid color-mix(in srgb, var(--color-neutral-0) 8%, transparent);
 }
 
 .logo {
@@ -195,6 +198,9 @@
    fold away on closing (.isClosing). */
 .isOpen {
   height: 100dvh;
+  /* Darker than the closed bar (50%) so the menu items stay readable over white
+     images (decided 8 Dec). Changes together with the panel's height. */
+  background-color: color-mix(in srgb, var(--color-neutral-1000) 65%, transparent);
 }
 
 /* Same width as the navbar Container, so the links line up with its right edge */

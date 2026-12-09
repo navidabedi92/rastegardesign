@@ -16,7 +16,7 @@ export const site = {
    * sitemap.xml and robots.txt. Fill in once the domain is bought, then rebuild.
    * See DEPLOY.md.
    */
-  url: "",
+  url: "https://rastegardesign.com",
   linkedinUrl: "https://www.linkedin.com/in/zahra-rastegar-861753244/",
   /** "Get CV": the resume PDF in public/ (source: resume/resume.html), opens in a new tab */
   cvUrl: "/Zahra-Rastegar-Resume.pdf",

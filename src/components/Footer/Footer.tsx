@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { footerBackgroundHeight, footerColumns, footerCopy, footerScrollSpeed, footerShotGap } from "@/content/footer";
 import { mailtoHref, sectionIds } from "@/content/site";
-import ContactButton from "@/components/ContactButton/ContactButton";
+import FooterContactButton from "@/components/FooterContactButton/FooterContactButton";
 import SayHello from "@/components/SayHello/SayHello";
 import ResponsiveImage from "@/components/ResponsiveImage";
 import styles from "./Footer.module.css";
@@ -40,7 +40,7 @@ export default function Footer() {
                 <br className={styles.copyBreak} /> {footerCopy.contactCopyEnd}
               </p>
               <div className={styles.buttonWrap}>
-                <ContactButton href={mailtoHref} label={footerCopy.contactButton} />
+                <FooterContactButton href={mailtoHref} label={footerCopy.contactButton} />
                 <img
                   src="/icons/arrow-decoration.svg"
                   alt=""

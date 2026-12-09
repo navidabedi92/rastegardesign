@@ -32,7 +32,7 @@ export const workSection = {
 /** About Section — About Intro and Work Experience (Figma: About Section). */
 export const about = {
   intro:
-    "I'm Zahra, a product designer who found her way to design through process engineering. My engineering background taught me to think in systems and flows, while I’ve always been curious about how people experience those systems — how they understand them, navigate them, and make sense of them. That’s what keeps me drawn to product design, especially products with lots of moving parts.",
+    "I'm Zahra, a product designer who came to design through process engineering. Engineering taught me to think in systems and flows, yet I was always more curious about how people understand, navigate and make sense of them. That’s what drew me to product design, especially products with many moving parts.",
   profilePhoto: {
     image: "profile-photo",
     alt: "Portrait of Zahra in a light shirt against a dark brick wall",
@@ -59,7 +59,7 @@ export const workExperience = {
       company: "DocSpot",
       position: "Freelance Product Designer",
       description:
-        "I designed the UX for DocSpot, a doctor discovery and appointment booking platform, as a client project across a website and a mobile app. I worked from early research and defining user needs through mid-fidelity wireframes and a prototype for usability testing.",
+        "I designed the UX for DocSpot, a doctor discovery and appointment booking mobile app, as a client project. I worked from early research and defining user needs through mid-fidelity wireframes and a prototype for usability testing.",
     },
   ],
 };

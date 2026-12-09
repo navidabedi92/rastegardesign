@@ -179,6 +179,34 @@
   pointer-events: none;
 }
 
+/*
+ * "Coming soon" tag (mobile and tablet, 9 Dec): Figma Project Hover2 (Status=
+ * Coming Soon) placed on the Home – Mobile and Home – Tablet cards — 20px in
+ * from the image's top and right edges. No fill, 1px inside stroke Neutral/600,
+ * radius 2, padding 4/8 (3/7 here + the 1px border, so it stays 20px tall),
+ * Inter Tight Regular 12 / 100%, uppercase, Neutral/300. On desktop the cursor
+ * pill does this.
+ */
+.comingSoon {
+  position: absolute;
+  top: var(--space-20);
+  right: var(--space-20);
+  z-index: 1;
+  padding: 3px 7px;
+  border: 1px solid var(--color-neutral-600);
+  border-radius: 2px;
+  font: 400 12px/1 var(--font-family-inter-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-neutral-300);
+}
+
+@container page (min-width: 1440px) {
+  .comingSoon {
+    display: none;
+  }
+}
+
 .mockup > picture {
   width: 100%;
   height: 100%;

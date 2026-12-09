@@ -22,10 +22,32 @@
 }
 
 .screen {
+  --radius: 8px;
   position: relative;
   height: 220px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius);
+  /* Rounded clip: overflow + radius, plus the same shape as a clip-path. Some
+     phones (Chrome on Android) skip the overflow clip for a video or an image
+     on its own GPU layer and show square corners; clip-path is always applied. */
+  clip-path: inset(0 round var(--radius));
+}
+
+/* Corner caps: the frame colour painted over the screen's four corners, outside
+   the rounded shape. Chrome on Android draws a playing video on its own surface
+   underneath the page, where neither the radius nor the clip-path reaches, so
+   its corners showed square on phones (9 Dec). Page content on top still
+   shows, so these caps round it off; elsewhere they sit on corners that are
+   already clipped and change nothing. */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 var(--radius) var(--color-neutral-900);
+  clip-path: inset(0);
+  pointer-events: none;
 }
 
 /* The slot content (img, video, picture, or a wrapper) covers the screen */
@@ -35,6 +57,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
 }
 
 .screen > picture {
@@ -50,8 +73,8 @@
   }
 
   .screen {
+    --radius: 16px;
     height: 496px;
-    border-radius: 16px;
   }
 }
 
@@ -63,7 +86,7 @@
   }
 
   .screen {
+    --radius: 24px;
     height: 728px;
-    border-radius: 24px;
   }
 }

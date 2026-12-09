@@ -132,9 +132,9 @@
   --case-study-hero-content-gap: var(--space-48);
   --case-study-overview-padding-top: var(--space-68);
   --case-study-overview-gap: var(--space-68);
-  --case-study-section-content-gap: var(--space-96);
-  --case-study-group-gap: var(--space-64);
-  --case-study-padding-top: var(--space-96);
+  --case-study-section-content-gap: var(--space-84);
+  --case-study-group-gap: var(--space-56);
+  --case-study-padding-top: var(--space-84);
 
   /* Container max widths (BRIEF §3) */
   --container-max: 342px;
@@ -152,7 +152,7 @@
     --page-margin: var(--space-40);
     --page-margin-wide: var(--space-16);
     --section-padding-top: var(--space-120);
-    --section-padding-top-lg: var(--space-200);
+    --section-padding-top-lg: var(--space-172);
     --footer-padding-bottom: var(--space-300);
     --footer-content-gap: var(--space-48);
     --home-hero-padding-top: var(--space-260);
@@ -162,7 +162,7 @@
     --home-hero-intro-gap: var(--space-68);
     --home-work-padding-top: var(--space-80);
     --home-work-projects-gap: var(--space-64);
-    --home-about-block-gap: var(--space-168);
+    --home-about-block-gap: var(--space-160);
     --home-about-heading-gap: var(--space-48);
     --home-about-label-gap: var(--space-16);
     --home-experience-heading-gap: var(--space-48);

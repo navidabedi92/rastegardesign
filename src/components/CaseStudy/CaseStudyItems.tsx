@@ -18,7 +18,7 @@ export function firstHeadingId(items: CaseStudyItem[], idPrefix: string) {
 
 /**
  * A column of case study items — narrative rows, images, Before / After
- * comparisons, videos — 64 / 80 / 120 apart (case-study/group-gap), centred.
+ * comparisons, videos — 56 / 80 / 120 apart (case-study/group-gap), centred.
  * Used for each Solution group and for the single-group sections
  * (Cross-Team Collaboration, Design Handoff, Outcome).
  * Motion: each item rises in as one unit as it scrolls into view; a text row

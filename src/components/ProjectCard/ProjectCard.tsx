@@ -70,6 +70,13 @@ export default function ProjectCard({ project, index, total }: Props) {
         {/* Middle: product mockup */}
         <div className={styles.mockup}>
           <ResponsiveImage name={card.image} alt={card.imageAlt} className={styles.mockupImage} />
+          {!project.hasCaseStudy && (
+            // Mobile and tablet (Figma: Project Hover2 on the Home – Mobile / Tablet cards). Screen
+            // readers already hear workSection.comingSoonNote after the name.
+            <span className={styles.comingSoon} aria-hidden="true">
+              {workSection.cursor.soon}
+            </span>
+          )}
         </div>
 
         {/* Right: year, role, services */}

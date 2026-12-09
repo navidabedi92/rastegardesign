@@ -1,6 +1,6 @@
 /*
  * A group of case study items (Figma: Solutions Intro, Forms Solution Section, …,
- * Cross-Team Collaboration Container, …): column, centred, gap 64 / 80 / 120
+ * Cross-Team Collaboration Container, …): column, centred, gap 56 / 80 / 120
  * (case-study/group-gap).
  * Items: narrative rows and "full" images fill (1200 on desktop); comparisons,
  *   the video mockup and "wide" images are 1104 on desktop, centred; a
@@ -40,14 +40,31 @@
    754 × 534 (tablet), 1110 × 786 (desktop) — the video's own shape — radius
    20 / 28 / 28, clipped. (In the mockup the video fills the screen exactly.) */
 .roundedVideo {
+  --radius: 20px;
   width: 100%;
   aspect-ratio: 2218 / 1572;
-  border-radius: 20px;
+  border-radius: var(--radius);
+  /* Also as a clip-path: see Mockup.module.css › .screen (square corners on
+     some phones otherwise) */
+  clip-path: inset(0 round var(--radius));
+}
+
+/* Corner caps in the page colour (see Mockup.module.css › .screen::after):
+   square video corners on Android phones otherwise */
+.roundedVideo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 var(--radius) var(--color-neutral-1000);
+  clip-path: inset(0);
+  pointer-events: none;
 }
 
 @container page (min-width: 834px) {
   .roundedVideo {
-    border-radius: 28px;
+    --radius: 28px;
   }
 }
 

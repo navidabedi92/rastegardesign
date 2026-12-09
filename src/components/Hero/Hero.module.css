@@ -309,6 +309,23 @@
   --cb-loop-delay: 0s;
 }
 
+/* Mobile uses the static Footer Contact Button (Figma 3282:2261) instead of the
+   animated one; only one of the two is ever displayed. (.intro > raises the
+   specificity above the buttons' own display rules.) */
+.intro > .contactButton {
+  display: none;
+}
+
+@container page (min-width: 834px) {
+  .intro > .contactButton {
+    display: block;
+  }
+
+  .intro > .contactButtonMobile {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .line {
     animation: heroFromAbove 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;

@@ -88,6 +88,10 @@
 
   section + section { margin-top: 10pt; }
 
+  /* Never leave a heading alone at the bottom of a page, or split a short section */
+  h2, h3, .project-name, .role-head { break-after: avoid; }
+  .skills, li { break-inside: avoid; }
+
   h2 {
     font-size: 10pt;
     font-weight: 700;
@@ -138,13 +142,14 @@
     <p class="tagline">Product Designer · Fintech &amp; complex web platforms</p>
     <p class="contact">
       <a href="mailto:rastegarz13@gmail.com">rastegarz13@gmail.com</a> ·
-      <a href="https://www.linkedin.com/in/zahra-rastegar-861753244/">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/zahra-rastegar-861753244/">LinkedIn</a> ·
+      <a href="https://rastegardesign.com">rastegardesign.com</a>
     </p>
   </header>
 
   <section>
     <h2>Summary</h2>
-    <p>Product designer with 3 years of experience making complicated products easier to use, mostly in fintech. Focused on data-heavy workflows such as forms, tables, dashboards and transactions, and on design systems that keep large products consistent. Experienced in taking products from requirements to launch within cross-functional teams.</p>
+    <p>Product designer with 3 years of experience making complicated products easier to use, mostly in fintech. Specializes in simplifying data-heavy workflows such as forms, tables, dashboards and transactions, and in design systems that keep large products consistent. Experienced in owning products end to end, from requirements to launch, within cross-functional teams.</p>
   </section>
 
   <section>
@@ -152,53 +157,53 @@
 
     <div class="role">
       <div class="role-head">
-        <h3>Freelance Product Designer · DocSpot</h3>
-        <span class="dates">2025 – 2026</span>
-      </div>
-      <p class="note">Client project</p>
-      <ul>
-        <li>Designed the UX for a doctor discovery and appointment booking product on web and mobile, from early research and user needs to mid-fidelity wireframes.</li>
-        <li>Built a prototype to test the booking flows with users in usability testing.</li>
-      </ul>
-    </div>
-
-    <div class="role">
-      <div class="role-head">
         <h3>Product Designer · Ariyana Shabakeh Afagh</h3>
         <span class="dates">2023 – 2025</span>
       </div>
-      <p class="note">Fintech and telecom products, all launched. Sole product designer in a cross-functional team, working in Agile sprints.</p>
+      <p class="note">Sole product designer in a cross-functional Agile team, across fintech and telecom products, all shipped to production.</p>
 
       <div class="project">
         <p class="project-name">Moneyx · Financial accounting web platform</p>
         <ul>
-          <li>Made daily financial workflows faster and clearer, as reported by the Product Owner, by redesigning forms, tables, dashboards and transaction flows around what users came to do. Users found the new interfaces simpler and more comfortable to use.</li>
-          <li>Fit every transaction form on one screen with keyboard-first entry, and freed up table space with filters in the search field and columns users can choose and reorder.</li>
-          <li>Built a token-based design system from scratch, giving the product one consistent visual language and reusable components for developers.</li>
+          <li>Made a dense, growing accounting platform easier to use by applying one principle across the product: primary actions and essential data clear at first glance, secondary controls within reach. Product Owner and support-channel feedback showed users found the new interfaces simpler and more comfortable to use.</li>
+          <li>Removed scrolling from high-frequency transaction entry: every form now fits one screen, supports keyboard-first input and puts primary fields first, for users with limited digital familiarity.</li>
+          <li>Increased data visibility in tables and lists across the accounting, admin and support panels by merging and compacting the information cards above them, moving filters into the search field, consolidating actions and adding user-configurable columns to cut horizontal scrolling.</li>
+          <li>Refocused the BI dashboard on the financial indicators users need daily, with role-based views; extended the redesign to support ticketing and a new warehouse panel.</li>
+          <li>Established a token-based design system from the ground up, with a documented component library of variants, states and custom compound components, bringing one visual language to the product and a reusable foundation to development.</li>
         </ul>
       </div>
 
       <div class="project">
-        <p class="project-name">Maknak · Financial super app</p>
+        <p class="project-name">Maknak · Financial app</p>
         <ul>
-          <li>Designed and launched a grocery shopping experience inside the app, covering the whole journey from affordable essential bundles to payment and delivery tracking, with its own visual identity and design system.</li>
-          <li>Redesigned account, transaction, FX rate and service pages.</li>
+          <li>Designed a standalone grocery shopping experience, released inside Maknak and built around affordable essential bundles and covering the full journey from browsing to checkout and delivery tracking, with its own visual identity and design system.</li>
+          <li>Refreshed core account, transaction, FX rate and service screens, with micro-interactions for a more engaging everyday experience.</li>
         </ul>
       </div>
 
       <div class="project">
         <p class="project-name">Barqarar · International calling app</p>
         <ul>
-          <li>Designed a new international calling app from requirements to final prototype.</li>
-          <li>Covered calling, credit purchase, balance management and transfer flows, plus the app's visual identity.</li>
+          <li>Designed a new product from concept to launch, defining its information architecture, user flows, UI, visual identity and design system, with clear credit purchase, balance management and transfer flows.</li>
         </ul>
       </div>
+    </div>
+
+    <div class="role">
+      <div class="role-head">
+        <h3>Freelance Product Designer · DocSpot</h3>
+        <span class="dates">2025 – 2026</span>
+      </div>
+      <p class="note">Client project: doctor discovery and appointment booking mobile app.</p>
+      <ul>
+        <li>Defined the product's UX from user research and needs analysis to mid-fidelity wireframes, and validated the booking flows through usability testing with an interactive prototype.</li>
+      </ul>
     </div>
   </section>
 
   <section class="skills">
     <h2>Skills</h2>
-    <p><span class="label">Design:</span> Information architecture · User flows · Wireframing · Prototyping · Interaction design · Visual design · Design systems · Responsive design · Accessibility · Developer handoff</p>
+    <p><span class="label">Design:</span> Information architecture · User flows · Wireframing · Prototyping · User research · Usability testing · Interaction design · Visual design · Design systems · Responsive design · Accessibility · Developer handoff</p>
     <p><span class="label">Tools:</span> Figma · Miro · Illustrator · Jira · Claude and Claude Code (AI-assisted design and prototyping)</p>
   </section>
 

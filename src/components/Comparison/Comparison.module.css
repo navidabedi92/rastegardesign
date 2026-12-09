@@ -54,14 +54,34 @@
 
 /* Both states in one grid cell: the active one on top */
 .stack {
+  --radius: 8px;
   display: grid;
+}
+
+/* Corner caps over the window (see Mockup.module.css › .screen::after): the
+   card colour painted on the four corners, outside the rounded shape. On
+   Android phones the After image showed square corners although the window
+   clips it (9 Dec). Kept inside the window's box (clip-path), so the Before
+   window's focus ring around it stays visible. */
+.stack::after {
+  content: "";
+  grid-area: 1 / 1;
+  z-index: 2;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 var(--radius) var(--color-neutral-850);
+  clip-path: inset(0);
+  pointer-events: none;
 }
 
 .window {
   grid-area: 1 / 1;
   height: 226px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--radius);
+  /* Rounded clip: overflow + radius, plus the same shape as a clip-path. Some
+     phones (Chrome on Android) skip the overflow clip for a video or an image
+     on its own GPU layer and show square corners; clip-path is always applied. */
+  clip-path: inset(0 round var(--radius));
 }
 
 /* Before: scrolls inside the window. Overscroll left at its default, so
@@ -156,9 +176,12 @@
     display: none;
   }
 
+  .stack {
+    --radius: 16px;
+  }
+
   .window {
     height: 496px;
-    border-radius: 16px;
   }
 }
 
@@ -178,8 +201,11 @@
     font: var(--type-heading-h8-tight-semibold);
   }
 
+  .stack {
+    --radius: 20px;
+  }
+
   .window {
     height: 734px;
-    border-radius: 20px;
   }
 }

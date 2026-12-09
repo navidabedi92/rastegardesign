@@ -1,0 +1,35 @@
+/*
+ * Figma: Footer Contact Button (3282:2261) — a 177×67 frame with the pill
+ * (Contact Button Container, 172×60) centred in it, so it takes the same space
+ * as the hero's Contact Button.
+ *   pill: padding 18 / 32, 3px outside stroke rgba(148,141,131,0.3), radius 16,
+ *         gradient 180.2° Cool/50 (#EFF5F9) 33.168% → Cool/100 (#A7CCE4) 119.57%
+ *   text: Body XLarge/Tight-Bold, Cool/900
+ * No hover state in Figma.
+ */
+.button {
+  position: relative;
+  display: block;
+  width: 177px;
+  height: 67px;
+  border-radius: 16px;
+}
+
+.pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 32px;
+  border-radius: 16px;
+  /* Figma: 3px OUTSIDE stroke, so it sits outside the 172×60 pill, over the
+     page, not over the gradient (a box-shadow ring follows the radius) */
+  box-shadow: 0 0 0 3px rgb(148 141 131 / 0.3);
+  background-image: linear-gradient(180.2deg, var(--color-cool-50) 33.168%, var(--color-cool-100) 119.57%);
+  font: var(--type-body-xlarge-tight-bold);
+  color: var(--color-cool-900);
+  white-space: nowrap;
+}

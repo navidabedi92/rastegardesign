@@ -34,11 +34,11 @@ export type CaseStudy = {
   comparisons: Comparison[];
   /**
    * Figma: Solution Section — groups of content (Intro, Forms, Tables,
-   * Dashboard, Design System), 96 / 120 / 160 apart; inside a group, items
-   * are 64 / 80 / 120 apart (mobile / tablet / desktop).
+   * Dashboard, Design System), 84 / 120 / 160 apart; inside a group, items
+   * are 56 / 80 / 120 apart (mobile / tablet / desktop).
    */
   solution: CaseStudyItem[][];
-  /** Figma: Cross-Team Collaboration Section — items 64 / 80 / 120 apart */
+  /** Figma: Cross-Team Collaboration Section — items 56 / 80 / 120 apart */
   crossTeam: CaseStudyItem[];
   /** Figma: Design Handoff & Documentation Section */
   handoff: CaseStudyItem[];
@@ -160,7 +160,7 @@ export const projects: Project[] = [
         ],
       },
       details: [
-        { title: "My Role", lines: ["Sole Product Designer -", "Interaction Design, Visual Design, Design System"] },
+        { title: "My Role", lines: ["Sole Product Designer", "Interaction Design, Visual Design, Design System"] },
         { title: "Deliverables", lines: ["Redesigned Workflows,", "High-Fidelity UI, Design System,", "Interactive Prototypes"] },
         { title: "Team", lines: ["Product Manager", "Product Owner", "Developers"] },
         { title: "Year", lines: ["2023-2025"] },
@@ -196,7 +196,7 @@ export const projects: Project[] = [
           {
             type: "narrative",
             narrative: {
-              heading: "The Solution — Making What Users Came For Obvious at First Glance",
+              heading: "The Solution: Making What Users Came For Obvious at First Glance",
               body: [
                 "As the sole designer, I applied a consistent principle across Moneyx: making primary actions and essential information immediately clear, while keeping secondary actions and details accessible without competing for attention.",
                 "I applied this approach across four key areas:",
@@ -466,6 +466,8 @@ export const projects: Project[] = [
       image: "maknak-card",
       imageAlt: "Maknak grocery bundles screen on a phone",
       background: "maknak-card-bg",
+      // Figma (mobile card, added 8 Dec): #707682 at 15% over the image, as on Barqarar
+      mobileFill: "rgb(112 118 130 / 0.15)",
     },
   },
   {
